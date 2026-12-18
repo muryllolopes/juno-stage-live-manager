@@ -10,8 +10,8 @@ const distHtmlPath = path.join(distDir, 'index.html');
 const swPath = path.join(distDir, 'sw.js');
 const zipPath = path.join(rootDir, 'juno-stage-pwa.zip');
 
-const EXPECTED_VERSION = 'v19';
-const EXPECTED_SW_CACHE = 'juno-stage-v19';
+const EXPECTED_VERSION = 'v20';
+const EXPECTED_SW_CACHE = 'juno-stage-v20';
 const EXPECTED_ZIP_FILES = [
   'icon-192.png',
   'icon-512.png',
@@ -121,6 +121,8 @@ function createFakeDom(legacyLocalData) {
   makeEl('midi-output-select', { tagName: 'SELECT' });
   makeEl('midi-input-select', { tagName: 'SELECT' });
   makeEl('android-ble-midi-box', { classes: ['hidden'] });
+  makeEl('btn-header-settings', { tagName: 'BUTTON' });
+  makeEl('header-settings-menu', { classes: ['hidden'] });
   makeEl('bench-log');
 
   let openModalCount = 0;
@@ -199,12 +201,25 @@ function testBuildArtifacts() {
   assert(html.includes(`<span class="jh-ver" title="Versão do app">${EXPECTED_VERSION}</span>`), `Cabecalho nao exibe ${EXPECTED_VERSION}`);
   assert(sw.includes(`const V = '${EXPECTED_SW_CACHE}';`), `sw.js nao usa cache ${EXPECTED_SW_CACHE}`);
 
-  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in']) {
+  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in', 'btn-header-settings', 'header-settings-menu']) {
     assert(html.includes(`id="${id}"`), `Elemento #${id} ausente no HTML`);
   }
   assert(html.includes('onclick="showLastMidiMon()"'), 'Botao #live-midi-mon sem acao showLastMidiMon()');
   assert(!html.includes('scale(1.35)'), 'pulse-bpm nao deve usar scale(1.35) no LED estilo Korg');
   assert(html.includes('<span>Ao Vivo</span>') && html.includes('SETLIST_ICONS.midi'), 'Rodape do card deve conter 4 icones e Ao Vivo');
+
+  const headerMatch = html.match(/<header class="jh">[\s\S]*?<\/header>/);
+  assert(headerMatch, 'Cabecalho .jh nao encontrado');
+  const headerHtml = headerMatch[0];
+  assert(!headerHtml.includes('toggleFullScreen('), 'Botao de tela cheia deve ser removido do cabecalho');
+  for (const emoji of ['🕘', '🔌', '🦶', '⛶']) {
+    assert(!headerHtml.includes(emoji), `Cabecalho nao deve conter emoji ${emoji}`);
+  }
+  for (const item of ["openModal('usb-guide-modal')", "openModal('pedal-modal')", 'openHistory()']) {
+    assert(headerHtml.includes(item), `Menu de configuracoes do cabecalho deve conter ${item}`);
+  }
+  const liveMatch = html.match(/<section id="screen-live"[\s\S]*?<\/section>/);
+  assert(liveMatch && !liveMatch[0].includes('🎚') && !liveMatch[0].includes('⏹'), 'Tela Ao Vivo nao deve usar emojis de mixer/panico');
 
   const scriptMatches = html.match(/<script>([\s\S]*?)<\/script>/g);
   assert(scriptMatches && scriptMatches.length === 1, 'Esperado exatamente 1 bloco <script> inline');
@@ -382,6 +397,12 @@ function testPedalBehavior(scriptCode) {
   ctx.renderMidiMon();
   assert(env.elements.get('live-midi-mon').title.includes('sem resposta'), 'renderMidiMon deve atualizar o tooltip com o historico');
   ctx.showLastMidiMon();
+
+  // Menu de engrenagem no cabecalho
+  ctx.toggleHeaderMenu();
+  assert(!env.elements.get('header-settings-menu').classList.contains('hidden'), 'toggleHeaderMenu deve abrir o menu da engrenagem');
+  ctx.closeHeaderMenu();
+  assert(env.elements.get('header-settings-menu').classList.contains('hidden'), 'closeHeaderMenu deve fechar o menu da engrenagem');
 }
 
 async function testAndroidBridge(scriptCode) {
@@ -469,7 +490,7 @@ async function main() {
   const scriptCode = testBuildArtifacts();
   testPedalBehavior(scriptCode);
   await testAndroidBridge(scriptCode);
-  console.log('verify OK: build v19, zip (5 arquivos), projeto Android + ponte MIDI/BLE/JSON e testes validados.');
+  console.log('verify OK: build v20, zip (5 arquivos), menu da engrenagem, icones flat e ponte Android validados.');
 }
 
 main().catch((err) => {

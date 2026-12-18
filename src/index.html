@@ -116,6 +116,17 @@
         .jh-midi option{background:#1b1c1f}
         .jh-btn{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;background:#1c1d20;border:1px solid #34363c;color:#d6d9de;font-size:12px;font-weight:700}
         .jh-btn:hover{background:#26272b}
+        .jh-cfg{position:relative;flex-shrink:0}
+        .jh-gear{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#1c1d20;border:1px solid #34363c;color:#cfd2d8;transition:background .12s,border-color .12s,color .12s}
+        .jh-gear:hover{background:#26272b;color:#fff}
+        .jh-gear.on{border-color:#e0202e;background:#261618;color:#fff;box-shadow:0 0 12px rgba(224,32,46,.35)}
+        .jh-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:236px;padding:6px;background:#141416;border:1px solid #2e3035;border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.68);display:flex;flex-direction:column;gap:4px;z-index:45}
+        .jh-menu.hidden{display:none}
+        .jh-menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;text-align:left;color:#dcdee3;font-size:13px;font-weight:700;transition:background .12s,color .12s}
+        .jh-menu-item:hover{background:#1f2023;color:#fff}
+        .jh-mi-ico{width:18px;height:18px;color:#9a9ea8;flex-shrink:0;transition:color .12s}
+        .jh-menu-item:hover .jh-mi-ico{color:#ff5a64}
+        .jh-mi-sub{display:block;font-size:11px;font-weight:500;color:#6b6f78;line-height:1.25}
         @media (max-width:1360px){.jh-btn span{display:none}.jh-btn{padding:0 13px;font-size:15px}}
         @media (max-width:1080px){.jh{flex-wrap:wrap}.jh-tabs{order:3;width:100%}.jh-tab{flex:1;justify-content:center}.jh-btn span{display:none}}
 
@@ -169,9 +180,9 @@
         .ls-mx.on .led{background:#ff3340;border-color:#ff7a82;box-shadow:0 0 10px #ff3340}
         .ls-mx:active{transform:scale(.97)}
         .ls-mxr{width:56px;flex-shrink:0;border-radius:12px;background:#1c1d20;border:1px solid #34363c;color:#9a9ea8;font-size:18px}
-        .ls-panic{position:relative;overflow:hidden;min-height:46px;padding:0 14px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.08em;background:#1b0d10;border:1px solid #7a1a22;color:#ff7a82;white-space:nowrap;touch-action:none;user-select:none}
+        .ls-panic{position:relative;overflow:hidden;min-height:46px;padding:0 14px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.08em;background:#1b0d10;border:1px solid #7a1a22;color:#ff7a82;white-space:nowrap;touch-action:none;user-select:none;display:inline-flex;align-items:center;justify-content:center}
         .ls-panic::before{content:"";position:absolute;inset:0;background:#e0202e;transform:scaleX(0);transform-origin:left}
-        .ls-panic span{position:relative}
+        .ls-panic span{position:relative;display:inline-flex;align-items:center;gap:6px}
         .ls-panic.holding{color:#fff}
         .ls-panic.holding::before{animation:holdfill .4s linear forwards}
         @keyframes holdfill{to{transform:scaleX(1)}}
@@ -185,7 +196,7 @@
         .ls-led.rx{background:radial-gradient(circle at 35% 35%,#bbf7d0 0%,#22c55e 45%,#15803d 100%);border-color:#86efac;box-shadow:0 0 8px #22c55e,0 0 14px rgba(34,197,94,.45)}
         .ls-led.err{background:radial-gradient(circle at 35% 35%,#fef08a 0%,#f59e0b 45%,#d97706 100%);border-color:#fde047;box-shadow:0 0 10px #f59e0b}
         .ls-view{display:flex;gap:3px;background:#0b0b0c;border:1px solid #2c2e33;border-radius:10px;padding:3px}
-        .ls-view button{min-height:40px;padding:0 14px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:.06em;color:#9a9ea8;white-space:nowrap}
+        .ls-view button{min-height:40px;padding:0 14px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:.06em;color:#9a9ea8;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
         .ls-view button.on{background:linear-gradient(#e0202e,#a9121d);color:#fff;box-shadow:0 0 10px rgba(224,32,46,.4)}
         .ls-mxview{flex:1;min-height:0;display:flex;gap:8px;padding:10px;overflow-x:auto}
         .mxs{flex:1 0 124px;max-width:210px;display:flex;flex-direction:column;gap:7px;min-height:0;background:linear-gradient(#202125,#141416);border:1px solid #34363c;border-radius:12px;padding:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -222,9 +233,9 @@
 <!-- TW_BUILD --></head>
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-slate-950 text-slate-100">
 
-    <!-- BARRA DE TOPO GLOBAL (Status MIDI, Bluetooth, Tela Cheia e Navegação) -->
+    <!-- BARRA DE TOPO GLOBAL (Status MIDI, Configurações e Navegação) -->
     <header class="jh">
-        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v19</span></div>
+        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v20</span></div>
         <nav class="jh-tabs">
             <button onclick="switchScreen('setlists')" id="tab-setlists" class="jh-tab on"><i>1</i>Setlists</button>
             <button onclick="switchScreen('editor')" id="tab-editor" class="jh-tab"><i>2</i>Editor</button>
@@ -241,12 +252,29 @@
                 <select id="midi-input-select" onchange="selectMidiInput(this.value)" title="Porta MIDI IN (Leitura SysEx do Teclado)" class="bg-transparent text-cyan-300 font-medium focus:outline-none truncate">
                     <option value="">IN: Nenhum</option>
                 </select>
-                <button onclick="initWebMIDI()" title="Atualizar portas MIDI e permissão SysEx" class="text-slate-400 hover:text-white">↻</button>
+                <button onclick="initWebMIDI()" title="Atualizar portas MIDI e permissão SysEx" aria-label="Atualizar portas MIDI" class="text-slate-400 hover:text-white inline-flex items-center justify-center p-1">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+                </button>
             </div>
-            <button onclick="openHistory()" class="jh-btn" title="Histórico e restauração: volte a um estado anterior">🕘<span>Histórico</span></button>
-            <button onclick="openModal('usb-guide-modal')" class="jh-btn" title="Como usar o cabo USB direto no Android (Driver GENERIC)">🔌<span>USB</span></button>
-            <button onclick="openModal('pedal-modal')" class="jh-btn" title="Pedal Bluetooth">🦶<span>Pedal</span></button>
-            <button onclick="toggleFullScreen()" class="jh-btn" title="Tela cheia">⛶</button>
+            <div class="jh-cfg">
+                <button type="button" id="btn-header-settings" class="jh-gear" onclick="toggleHeaderMenu(event)" title="Configurações" aria-label="Configurações" aria-haspopup="menu" aria-expanded="false">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                </button>
+                <div id="header-settings-menu" class="jh-menu hidden" role="menu">
+                    <button type="button" role="menuitem" class="jh-menu-item" onclick="closeHeaderMenu(); openModal('usb-guide-modal')">
+                        <svg class="jh-mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                        <span>Conexão<small class="jh-mi-sub">USB MIDI / Driver GENERIC</small></span>
+                    </button>
+                    <button type="button" role="menuitem" class="jh-menu-item" onclick="closeHeaderMenu(); openModal('pedal-modal')">
+                        <svg class="jh-mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M12 8h.01"/></svg>
+                        <span>Pedal<small class="jh-mi-sub">Bluetooth, BLE MIDI e teclas</small></span>
+                    </button>
+                    <button type="button" role="menuitem" class="jh-menu-item" onclick="closeHeaderMenu(); openHistory()">
+                        <svg class="jh-mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+                        <span>Histórico<small class="jh-mi-sub">Pontos de restauração</small></span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -354,10 +382,10 @@
                     </div>
                 </div>
                 <div class="ls-view">
-                    <button id="lv-grid" onclick="setLiveView('grid')" class="on">▦ CENAS</button>
-                    <button id="lv-mixer" onclick="setLiveView('mixer')">🎚 MIXER</button>
+                    <button id="lv-grid" onclick="setLiveView('grid')" class="on"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>CENAS</span></button>
+                    <button id="lv-mixer" onclick="setLiveView('mixer')"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>MIXER</span></button>
                 </div>
-                <button id="ls-panic" class="ls-panic" onpointerdown="panicHoldStart(event)" onpointerup="panicHoldEnd()" onpointerleave="panicHoldEnd()" onpointercancel="panicHoldEnd()" oncontextmenu="return false" title="Segure meio segundo: silencia tudo (pedal solto, All Notes Off, All Sound Off)"><span>⏹ PÂNICO</span></button>
+                <button id="ls-panic" class="ls-panic" onpointerdown="panicHoldStart(event)" onpointerup="panicHoldEnd()" onpointerleave="panicHoldEnd()" onpointercancel="panicHoldEnd()" oncontextmenu="return false" title="Segure meio segundo: silencia tudo (pedal solto, All Notes Off, All Sound Off)"><span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>PÂNICO</span></button>
                 <div class="ls-chip hidden md:block"><span class="ls-k">TOM</span><span id="live-song-key" class="ls-v">C</span></div>
                 <div class="ls-chip flex items-center gap-2"><div id="live-bpm-dot" class="bpm-dot"></div><div><span class="ls-k">BPM</span><span id="live-song-bpm" class="block"></span></div></div>
                 <div class="ls-pager">
@@ -414,9 +442,9 @@
                     <label class="col-span-2 flex items-center gap-2 text-xs text-slate-300 mt-5"><input id="sp-switch" type="checkbox" onchange="updatePatchSetting('switchSoundMode', this.checked)"> Trocar o modo do teclado (Patch/Performance) via SysEx ao disparar cenas</label>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="readPatchFromKeyboard()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold">📥 Ler Patch do teclado</button>
-                    <button onclick="sendStudioPatch()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold">🎹 Enviar ao teclado</button>
-                    <button onclick="saveStudioPatchToCurrentScene()" class="bg-juno-500 hover:bg-juno-400 text-white px-4 py-2.5 rounded-xl text-sm font-extrabold">💾 Salvar em cena...</button>
+                    <button onclick="readPatchFromKeyboard()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Ler Patch do teclado</span></button>
+                    <button onclick="sendStudioPatch()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Enviar ao teclado</span></button>
+                    <button onclick="saveStudioPatchToCurrentScene()" class="bg-juno-500 hover:bg-juno-400 text-white px-4 py-2.5 rounded-xl text-sm font-extrabold inline-flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Salvar em cena...</span></button>
                     <span id="sp-status" class="text-xs text-slate-400 mono"></span>
                 </div>
             </div>
@@ -442,13 +470,16 @@
                 <!-- Botões de Leitura / Envio SysEx e Exportação para Cena -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="requestJunoPerformanceDump()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-lg shadow-cyan-500/15">
-                        <span>📥 Ler Teclado (SysEx RQ1)</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Ler Teclado (SysEx RQ1)</span>
                     </button>
                     <button onclick="sendFullPerformanceToJuno()" class="bg-slate-800 hover:bg-slate-700 border border-juno-500/40 text-juno-300 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                        <span>📤 Enviar p/ Juno (DT1)</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Enviar p/ Juno (DT1)</span>
                     </button>
                     <button onclick="saveStudioToCurrentScene()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-lg shadow-emerald-500/15">
-                        <span>💾 Salvar em cena...</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        <span>Salvar em cena...</span>
                     </button>
                 </div>
             </div>
@@ -574,7 +605,10 @@
     <div id="pedal-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xl font-bold text-white">🦶 Controle Bluetooth / Pedal</h3>
+                <h3 class="text-xl font-bold text-white inline-flex items-center gap-2">
+                    <svg class="w-5 h-5 text-juno-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M12 8h.01"/></svg>
+                    <span>Controle Bluetooth / Pedal</span>
+                </h3>
                 <button onclick="closeModal('pedal-modal')" class="text-slate-400 hover:text-white text-lg">✕</button>
             </div>
             <p class="text-xs text-slate-400 mb-4">
@@ -638,8 +672,11 @@
             <div id="android-ble-midi-box" class="hidden mt-4 bg-slate-950 p-4 rounded-xl border border-cyan-500/30">
                 <div class="flex items-center justify-between gap-3">
                     <div>
-                        <span class="text-sm font-bold text-white block">🔵 Pedal Bluetooth MIDI (BLE MIDI)</span>
-                        <span class="text-xs text-slate-400">Conecta pedais MIDI sem fio (ex.: M-Vave Chocolate Plus) direto ao app Android.</span>
+                        <span class="text-sm font-bold text-white inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+                            <span>Pedal Bluetooth MIDI (BLE MIDI)</span>
+                        </span>
+                        <span class="text-xs text-slate-400 block mt-0.5">Conecta pedais MIDI sem fio (ex.: M-Vave Chocolate Plus) direto ao app Android.</span>
                     </div>
                     <button type="button" onclick="openAndroidBleMidi()" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0">
                         Conectar BLE MIDI
@@ -649,7 +686,10 @@
 
             <div class="mt-4 space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
                 <div>
-                    <span class="text-sm font-bold text-white block">🔌 Pedal ligado ao teclado (porta CONTROL, via USB/MIDI)</span>
+                    <span class="text-sm font-bold text-white inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                        <span>Pedal ligado ao teclado (porta CONTROL, via USB/MIDI)</span>
+                    </span>
                     <span class="text-xs text-slate-400">No teclado: MENU > System > [KBD/CTRL] > [3 PEDAL] > Control Pedal Assign = um CC livre (ex.: CC 80). Ative a transmissão "Ctrl" da Performance e selecione a entrada MIDI IN do Juno-Stage no cabeçalho. Evite CC 64 (é o sustain).</span>
                 </div>
                 <div class="flex items-center justify-between">
@@ -681,7 +721,10 @@
             </div>
 
             <div class="flex items-center justify-between mt-6">
-                <button onclick="closeModal('pedal-modal'); openModal('bench-modal')" class="text-xs text-slate-400 hover:text-white underline">🩺 Diagnóstico e testes</button>
+                <button onclick="closeModal('pedal-modal'); openModal('bench-modal')" class="text-xs text-slate-400 hover:text-white underline inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Diagnóstico e testes</span>
+                </button>
                 <button onclick="closeModal('pedal-modal')" class="px-5 py-2 rounded-xl bg-juno-500 text-white text-sm font-bold">Concluído</button>
             </div>
         </div>
@@ -745,7 +788,10 @@
     <div id="bench-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col">
             <div class="flex items-center justify-between p-5 border-b border-slate-800">
-                <h3 class="text-lg font-extrabold text-white">🩺 Diagnóstico e testes</h3>
+                <h3 class="text-lg font-extrabold text-white inline-flex items-center gap-2">
+                    <svg class="w-5 h-5 text-juno-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Diagnóstico e testes</span>
+                </h3>
                 <button onclick="closeModal('bench-modal')" class="text-slate-400 hover:text-white text-lg">✕</button>
             </div>
             <div class="p-5 flex flex-col gap-4 overflow-y-auto">
@@ -784,7 +830,10 @@
                     <button onclick="benchSend('vol0')" class="bg-slate-800 hover:bg-slate-700 text-slate-100 px-3 py-2.5 rounded-xl text-xs font-bold">C · Volume 0 (corte)</button>
                     <button onclick="benchSend('vol100')" class="bg-slate-800 hover:bg-slate-700 text-slate-100 px-3 py-2.5 rounded-xl text-xs font-bold">C · Volume 100</button>
                 </div>
-                <button onclick="panicAll()" class="bg-juno-500 hover:bg-juno-400 text-white px-3 py-3 rounded-xl text-sm font-extrabold">⏹ Pânico: silenciar tudo</button>
+                <button onclick="panicAll()" class="bg-juno-500 hover:bg-juno-400 text-white px-3 py-3 rounded-xl text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                    <span>Pânico: silenciar tudo</span>
+                </button>
                 <div id="bench-log" class="mono text-[11px] text-cyan-300 bg-cyan-950/30 border border-cyan-900 rounded-lg px-3 py-2">Nada enviado ainda.</div>
                 <p class="text-[11px] text-slate-500">Anote o que aconteceu em A, B e C e me conte. Isso define como o "Deixar soar" será implementado.</p>
             </div>
@@ -854,7 +903,7 @@
             </ol>
 
             <div class="mt-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-200">
-                💡 <strong>Dica:</strong> Com o modo <strong>GENERIC</strong> ativo, basta ligar o cabo USB na porta <em>USB MIDI</em> traseira do Juno-Stage direto na entrada do tablet (via adaptador OTG) e tocar no botão <strong>↻</strong> no topo deste app. Tanto trocas de cenas (MSB/LSB/PC) quanto pacotes <strong>SysEx (RQ1/DT1)</strong> passam pelo cabo USB!
+                <strong>Dica:</strong> Com o modo <strong>GENERIC</strong> ativo, basta ligar o cabo USB na porta <em>USB MIDI</em> traseira do Juno-Stage direto na entrada do tablet (via adaptador OTG) e tocar no botão de atualizar no topo deste app. Tanto trocas de cenas (MSB/LSB/PC) quanto pacotes <strong>SysEx (RQ1/DT1)</strong> passam pelo cabo USB!
             </div>
 
             <div class="flex justify-end gap-2 mt-5">
@@ -3883,8 +3932,13 @@
                 return;
             }
 
-            // Ignora atalhos se o usuário estiver digitando em um campo de texto ou com algum modal aberto
+            // Ignora atalhos se o usuário estiver digitando em um campo de texto ou com algum modal/menu aberto
             if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            const cfgMenu = document.getElementById('header-settings-menu');
+            if (cfgMenu && !cfgMenu.classList.contains('hidden')) {
+                if (e.key === 'Escape') { e.preventDefault(); closeHeaderMenu(); }
+                return;
+            }
             if (document.querySelector('[id$="-modal"]:not(.hidden)')) return;
 
             const isLiveVisible = !document.getElementById('screen-live').classList.contains('hidden');
@@ -3994,7 +4048,38 @@
             reader.readAsText(file);
         }
 
+        function toggleHeaderMenu(ev) {
+            if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+            const menu = document.getElementById('header-settings-menu');
+            const btn = document.getElementById('btn-header-settings');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            if (btn) {
+                btn.classList.toggle('on', willOpen);
+                if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            }
+        }
+
+        function closeHeaderMenu() {
+            const menu = document.getElementById('header-settings-menu');
+            const btn = document.getElementById('btn-header-settings');
+            if (menu) menu.classList.add('hidden');
+            if (btn) {
+                btn.classList.remove('on');
+                if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', (ev) => {
+            const t = ev && ev.target;
+            if (!t || typeof t.closest !== 'function' || !t.closest('.jh-cfg')) {
+                closeHeaderMenu();
+            }
+        });
+
         function openModal(id) {
+            closeHeaderMenu();
             const el = document.getElementById(id);
             el.classList.remove('hidden');
             el.classList.add('flex');
