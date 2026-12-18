@@ -10,8 +10,8 @@ const distHtmlPath = path.join(distDir, 'index.html');
 const swPath = path.join(distDir, 'sw.js');
 const zipPath = path.join(rootDir, 'juno-stage-pwa.zip');
 
-const EXPECTED_VERSION = 'v18';
-const EXPECTED_SW_CACHE = 'juno-stage-v18';
+const EXPECTED_VERSION = 'v19';
+const EXPECTED_SW_CACHE = 'juno-stage-v19';
 const EXPECTED_ZIP_FILES = [
   'icon-192.png',
   'icon-512.png',
@@ -80,6 +80,11 @@ function createFakeDom(legacyLocalData) {
         add: (...c) => c.forEach(x => classes.add(x)),
         remove: (...c) => c.forEach(x => classes.delete(x)),
         contains: (c) => classes.has(c),
+        toggle: (c, force) => {
+          const shouldAdd = force !== undefined ? !!force : !classes.has(c);
+          if (shouldAdd) classes.add(c); else classes.delete(c);
+          return shouldAdd;
+        },
       },
       blur: () => { el.blurred = true; },
       addEventListener: () => {},
@@ -109,6 +114,13 @@ function createFakeDom(legacyLocalData) {
   makeEl('auto-advance-song-toggle');
   makeEl('toast-container');
   makeEl('live-last-midi-log');
+  makeEl('live-midi-mon', { tagName: 'BUTTON' });
+  makeEl('midi-led-out', { tagName: 'I', className: 'ls-led' });
+  makeEl('midi-led-in', { tagName: 'I', className: 'ls-led' });
+  makeEl('midi-status-dot');
+  makeEl('midi-output-select', { tagName: 'SELECT' });
+  makeEl('midi-input-select', { tagName: 'SELECT' });
+  makeEl('android-ble-midi-box', { classes: ['hidden'] });
   makeEl('bench-log');
 
   let openModalCount = 0;
@@ -187,9 +199,12 @@ function testBuildArtifacts() {
   assert(html.includes(`<span class="jh-ver" title="Versão do app">${EXPECTED_VERSION}</span>`), `Cabecalho nao exibe ${EXPECTED_VERSION}`);
   assert(sw.includes(`const V = '${EXPECTED_SW_CACHE}';`), `sw.js nao usa cache ${EXPECTED_SW_CACHE}`);
 
-  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic']) {
+  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in']) {
     assert(html.includes(`id="${id}"`), `Elemento #${id} ausente no HTML`);
   }
+  assert(html.includes('onclick="showLastMidiMon()"'), 'Botao #live-midi-mon sem acao showLastMidiMon()');
+  assert(!html.includes('scale(1.35)'), 'pulse-bpm nao deve usar scale(1.35) no LED estilo Korg');
+  assert(html.includes('<span>Ao Vivo</span>') && html.includes('SETLIST_ICONS.midi'), 'Rodape do card deve conter 4 icones e Ao Vivo');
 
   const scriptMatches = html.match(/<script>([\s\S]*?)<\/script>/g);
   assert(scriptMatches && scriptMatches.length === 1, 'Esperado exatamente 1 bloco <script> inline');
@@ -205,6 +220,31 @@ function testBuildArtifacts() {
     assert(entry, `Entrada juno-stage-pwa/${fileName} ausente no ZIP`);
     const diskBytes = fs.readFileSync(path.join(distDir, fileName));
     assert(Buffer.compare(entry.raw, diskBytes) === 0, `Conteudo de ${fileName} no ZIP difere do arquivo em disco`);
+  }
+
+  // Paridade e arquivos do projeto Android
+  const androidMain = path.join(rootDir, 'android', 'app', 'src', 'main');
+  const androidHtmlPath = path.join(androidMain, 'assets', 'www', 'index.html');
+  assert(fs.existsSync(androidHtmlPath), 'android/app/src/main/assets/www/index.html ausente');
+  assert.strictEqual(
+    fs.readFileSync(androidHtmlPath, 'utf8'),
+    html,
+    'HTML em android/assets/www/index.html difere de juno-stage-pwa/index.html'
+  );
+  for (const rel of [
+    'android/settings.gradle.kts',
+    'android/build.gradle.kts',
+    'android/app/build.gradle.kts',
+    'android/app/src/main/AndroidManifest.xml',
+    'android/app/src/main/java/com/junostage/livemanager/MainActivity.kt',
+    'android/app/src/main/java/com/junostage/livemanager/JunoMidiBridge.kt',
+    'android/app/src/main/java/com/junostage/livemanager/MidiMessageFramer.kt',
+    'android/app/src/test/java/com/junostage/livemanager/MidiMessageFramerTest.kt',
+    'android/app/src/main/res/mipmap-xhdpi/ic_launcher.png',
+    'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
+    '.github/workflows/build-android.yml',
+  ]) {
+    assert(fs.existsSync(path.join(rootDir, rel)), `Arquivo Android obrigatorio ausente: ${rel}`);
   }
 
   return scriptCode;
@@ -331,12 +371,108 @@ function testPedalBehavior(scriptCode) {
   env.advanceTime(200);
   keydown(makeEvent('F9'));
   assert.strictEqual(calls.panicAll, 2, 'Tecla aprendida F9 deve acionar panicAll');
+
+  // LEDs do Monitor MIDI estilo Roland
+  ctx.midiMonText('OUT', 'PC 1 · ch1');
+  assert.strictEqual(env.elements.get('midi-led-out').className, 'ls-led tx', 'midiMonText(OUT) deve acender LED OUT com classe tx');
+  ctx.midiMonText('IN', 'SysEx 14B');
+  assert.strictEqual(env.elements.get('midi-led-in').className, 'ls-led rx', 'midiMonText(IN) deve acender LED IN com classe rx');
+  ctx.midiMonText('ERR', 'sem resposta');
+  assert.strictEqual(env.elements.get('midi-led-in').className, 'ls-led err', 'midiMonText(ERR) deve acender LED IN com classe err');
+  ctx.renderMidiMon();
+  assert(env.elements.get('live-midi-mon').title.includes('sem resposta'), 'renderMidiMon deve atualizar o tooltip com o historico');
+  ctx.showLastMidiMon();
 }
 
-function main() {
+async function testAndroidBridge(scriptCode) {
+  const sentPackets = [];
+  const savedFiles = [];
+  let refreshCount = 0;
+  let bleOpened = 0;
+  let fullscreenToggled = 0;
+
+  let portsPayload = {
+    outputs: [{ id: 'out-1-0', name: 'Roland JUNO-STAGE', manufacturer: 'Roland' }],
+    inputs: [{ id: 'in-1-0', name: 'Roland JUNO-STAGE', manufacturer: 'Roland' }],
+  };
+
+  const env = createFakeDom();
+  const androidMidi = {
+    getPortsJson: () => JSON.stringify(portsPayload),
+    send: (portId, bytesJson) => sentPackets.push({ portId, bytes: JSON.parse(bytesJson) }),
+    refresh: () => { refreshCount++; },
+  };
+  const androidApp = {
+    saveJsonFile: (name, content) => savedFiles.push({ name, content }),
+    toggleFullscreen: () => { fullscreenToggled++; },
+    openBleMidi: () => { bleOpened++; },
+  };
+
+  env.context.window.AndroidMidi = androidMidi;
+  env.context.window.AndroidApp = androidApp;
+  env.context.AndroidMidi = androidMidi;
+  env.context.AndroidApp = androidApp;
+
+  const ctx = vm.createContext(env.context);
+  ctx.globalThis = ctx;
+  ctx.window.document = env.context.document;
+  ctx.navigator = env.context.navigator;
+  vm.runInContext(scriptCode, ctx);
+
+  ctx.loadStorage();
+  await ctx.initWebMIDI();
+  assert(refreshCount >= 1, 'initWebMIDI no Android deve chamar AndroidMidi.refresh()');
+
+  const access = vm.runInContext('midiAccess', ctx);
+  assert(access && access.sysexEnabled === true, 'Polyfill Android MIDI deve habilitar sysexEnabled');
+  assert.strictEqual(access.outputs.size, 1);
+  assert.strictEqual(access.inputs.size, 1);
+
+  const sysexMsg = [0xF0, 0x41, 0x10, 0x00, 0x00, 0x25, 0x12, 0x01, 0x00, 0x00, 0x00, 0x01, 0x7E, 0xF7];
+  access.outputs.get('out-1-0').send(sysexMsg);
+  assert.deepStrictEqual(sentPackets, [{ portId: 'out-1-0', bytes: sysexMsg }], 'Output send deve encaminhar SysEx completo para AndroidMidi.send');
+
+  const received = [];
+  const inPort = access.inputs.get('in-1-0');
+  inPort.onmidimessage = (ev) => received.push(Array.from(ev.data));
+  env.context.window.__androidMidiReceive('in-1-0', [0xB0, 80, 127]);
+  assert.deepStrictEqual(received, [[0xB0, 80, 127]], '__androidMidiReceive deve entregar bytes via Uint8Array para onmidimessage');
+
+  let stateChangedCalls = 0;
+  access.onstatechange = () => { stateChangedCalls++; };
+  portsPayload = {
+    outputs: [{ id: 'out-1-0', name: 'Roland JUNO-STAGE', manufacturer: 'Roland' }],
+    inputs: [
+      { id: 'in-1-0', name: 'Roland JUNO-STAGE', manufacturer: 'Roland' },
+      { id: 'in-2-0', name: 'M-Vave Chocolate Plus', manufacturer: 'M-Vave' },
+    ],
+  };
+  env.context.window.__androidMidiStateChanged();
+  assert.strictEqual(stateChangedCalls, 1, '__androidMidiStateChanged deve disparar onstatechange');
+  assert.strictEqual(access.inputs.size, 2, 'Nova porta BLE MIDI deve aparecer apos __androidMidiStateChanged');
+  assert.strictEqual(access.inputs.get('in-1-0'), inPort, 'Instancia de porta existente deve ser preservada para nao perder onmidimessage');
+
+  ctx.exportData();
+  assert.strictEqual(savedFiles.length, 1, 'exportData no Android deve delegar para AndroidApp.saveJsonFile');
+  assert(savedFiles[0].name.endsWith('.json'));
+
+  ctx.toggleFullScreen();
+  assert.strictEqual(fullscreenToggled, 1, 'toggleFullScreen no Android deve delegar para AndroidApp.toggleFullscreen');
+
+  ctx.openModal('pedal-modal');
+  assert(!env.elements.get('android-ble-midi-box').classList.contains('hidden'), 'Botao BLE MIDI deve ficar visivel no Android');
+  ctx.openAndroidBleMidi();
+  assert.strictEqual(bleOpened, 1, 'openAndroidBleMidi deve chamar AndroidApp.openBleMidi');
+}
+
+async function main() {
   const scriptCode = testBuildArtifacts();
   testPedalBehavior(scriptCode);
-  console.log('verify OK: build v18, zip (5 arquivos), sintaxe JS, migracao v17->v18 e 4 botoes do pedal validados.');
+  await testAndroidBridge(scriptCode);
+  console.log('verify OK: build v19, zip (5 arquivos), projeto Android + ponte MIDI/BLE/JSON e testes validados.');
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

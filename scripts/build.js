@@ -143,6 +143,20 @@ function main() {
   const finalHtml = `${parts[0]}<style id="tw-build">${css}</style>${parts[1]}`;
   fs.writeFileSync(distHtmlPath, finalHtml, 'utf8');
 
+  // Sincroniza HTML e icones para o projeto Android (assets/www e mipmap)
+  const androidMainDir = path.join(rootDir, 'android', 'app', 'src', 'main');
+  if (fs.existsSync(androidMainDir)) {
+    const androidWwwDir = path.join(androidMainDir, 'assets', 'www');
+    const xhdpiDir = path.join(androidMainDir, 'res', 'mipmap-xhdpi');
+    const xxxhdpiDir = path.join(androidMainDir, 'res', 'mipmap-xxxhdpi');
+    fs.mkdirSync(androidWwwDir, { recursive: true });
+    fs.mkdirSync(xhdpiDir, { recursive: true });
+    fs.mkdirSync(xxxhdpiDir, { recursive: true });
+    fs.writeFileSync(path.join(androidWwwDir, 'index.html'), finalHtml, 'utf8');
+    fs.copyFileSync(path.join(distDir, 'icon-192.png'), path.join(xhdpiDir, 'ic_launcher.png'));
+    fs.copyFileSync(path.join(distDir, 'icon-512.png'), path.join(xxxhdpiDir, 'ic_launcher.png'));
+  }
+
   const entries = PWA_FILES.map((fileName) => {
     const fullPath = path.join(distDir, fileName);
     if (!fs.existsSync(fullPath)) {

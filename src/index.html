@@ -43,16 +43,40 @@
         }
 
         @keyframes pulse-bpm {
-            0%, 100% { transform: scale(1); opacity: 0.35; }
-            50% { transform: scale(1.35); opacity: 1; }
+            0%, 22% {
+                background: radial-gradient(circle at 35% 35%, #ffc7cb 0%, #ff3340 48%, #b80d1a 100%);
+                border-color: #ff7a82;
+                box-shadow: 0 0 10px #ff3340, 0 0 18px rgba(255, 51, 64, 0.5);
+            }
+            26%, 100% {
+                background: radial-gradient(circle at 35% 35%, #441418 0%, #21080b 65%, #120406 100%);
+                border-color: #3b1519;
+                box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+            }
         }
 
         .bpm-dot {
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             border-radius: 9999px;
-            background-color: #ff3340;
             display: inline-block;
+            flex-shrink: 0;
+            position: relative;
+            border: 1px solid #3b1519;
+            background: radial-gradient(circle at 35% 35%, #441418 0%, #21080b 65%, #120406 100%);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+        }
+
+        .bpm-dot::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.35);
+            pointer-events: none;
         }
 
         /* Scrollbar customizada para uso em palco */
@@ -151,8 +175,15 @@
         .ls-panic.holding{color:#fff}
         .ls-panic.holding::before{animation:holdfill .4s linear forwards}
         @keyframes holdfill{to{transform:scaleX(1)}}
-        .ls-mon{width:200px;height:40px;overflow:hidden;font:600 10px/1.3 ui-monospace,monospace;flex-shrink:0}
-        .ls-mon .out{color:#ff9096}.ls-mon .in{color:#7cc4ff}.ls-mon .sim{color:#9a9ea8}.ls-mon .ok{color:#34d399}.ls-mon .err{color:#fbbf24}.ls-mon .idle{color:#5a5e66}
+        .ls-mon{display:flex;align-items:center;gap:9px;height:36px;padding:0 10px;background:#0b0b0c;border:1px solid #2c2e33;border-radius:8px;flex-shrink:0;cursor:pointer;user-select:none}
+        .ls-mon:hover{border-color:#43464d}
+        .ls-mon-tag{font:800 9px ui-monospace,monospace;letter-spacing:.16em;color:#6b6f78;padding-right:6px;border-right:1px solid #24262b}
+        .ls-mon-ch{display:inline-flex;align-items:center;gap:5px;font:700 10px ui-monospace,monospace;letter-spacing:.08em;color:#8e939e}
+        .ls-led{position:relative;width:10px;height:10px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 35% 35%,#35383f 0%,#1a1c20 65%,#0e0f12 100%);border:1px solid #34363c;box-shadow:inset 0 1px 2px rgba(0,0,0,.85);transition:background .05s,box-shadow .08s,border-color .05s}
+        .ls-led.tx{background:radial-gradient(circle at 35% 35%,#ffc7cb 0%,#ff3340 45%,#b80d1a 100%);border-color:#ff7a82;box-shadow:0 0 8px #ff3340,0 0 14px rgba(255,51,64,.5)}
+        .ls-led.sim{background:radial-gradient(circle at 35% 35%,#fde68a 0%,#f59e0b 50%,#b45309 100%);border-color:#fcd34d;box-shadow:0 0 8px #f59e0b}
+        .ls-led.rx{background:radial-gradient(circle at 35% 35%,#bbf7d0 0%,#22c55e 45%,#15803d 100%);border-color:#86efac;box-shadow:0 0 8px #22c55e,0 0 14px rgba(34,197,94,.45)}
+        .ls-led.err{background:radial-gradient(circle at 35% 35%,#fef08a 0%,#f59e0b 45%,#d97706 100%);border-color:#fde047;box-shadow:0 0 10px #f59e0b}
         .ls-view{display:flex;gap:3px;background:#0b0b0c;border:1px solid #2c2e33;border-radius:10px;padding:3px}
         .ls-view button{min-height:40px;padding:0 14px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:.06em;color:#9a9ea8;white-space:nowrap}
         .ls-view button.on{background:linear-gradient(#e0202e,#a9121d);color:#fff;box-shadow:0 0 10px rgba(224,32,46,.4)}
@@ -193,7 +224,7 @@
 
     <!-- BARRA DE TOPO GLOBAL (Status MIDI, Bluetooth, Tela Cheia e Navegação) -->
     <header class="jh">
-        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v18</span></div>
+        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v19</span></div>
         <nav class="jh-tabs">
             <button onclick="switchScreen('setlists')" id="tab-setlists" class="jh-tab on"><i>1</i>Setlists</button>
             <button onclick="switchScreen('editor')" id="tab-editor" class="jh-tab"><i>2</i>Editor</button>
@@ -258,23 +289,25 @@
                     </div>
 
                     <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="openSetlistModal('setlist-1')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
-                                ✎ Nome
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openSetlistModal('setlist-1')" title="Editar nome e descrição" aria-label="Editar nome e descrição" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                             </button>
-                            <button onclick="deleteSetlist('setlist-1')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 hover:text-rose-400 text-slate-400 text-xs font-semibold">
-                                🗑
+                            <button onclick="duplicateSetlist('setlist-1')" title="Duplicar setlist" aria-label="Duplicar setlist" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                            <button onclick="deleteSetlist('setlist-1')" title="Excluir setlist" aria-label="Excluir setlist" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-rose-950 hover:text-rose-400 hover:border-rose-500/60 text-slate-400 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                            <button onclick="openSetlistInEditor('setlist-1')" title="Configurar MIDI" aria-label="Configurar MIDI" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 inline-flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
                             </button>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <button onclick="openSetlistInEditor('setlist-1')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">
-                                ⚙ Configurar MIDI
-                            </button>
-                            <button onclick="openSetlistInLive('setlist-1')" class="px-4 py-2 rounded-xl bg-juno-500 hover:bg-juno-400 text-white text-xs font-black">
-                                ▶ Tocar Ao Vivo
-                            </button>
-                        </div>
+                        <button onclick="openSetlistInLive('setlist-1')" class="h-10 px-4 rounded-xl bg-juno-500 hover:bg-juno-400 text-white text-xs font-black tracking-wide inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow-lg shadow-juno-500/20 transition-colors">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Ao Vivo</span>
+                        </button>
                     </div>
                 </div></div>
         </section>
@@ -348,7 +381,7 @@
                 </div>
                 <div class="min-w-0 text-right hidden sm:block"><span class="ls-k">PRÓXIMA</span> <span id="live-Next-song-hint" class="ls-next"></span></div>
                 <span id="live-last-midi-log" class="mono ls-log" style="display:none">MIDI Pronto</span>
-                <div id="live-midi-mon" class="ls-mon" title="Monitor MIDI: ▶ enviado, ◀ recebido"><div class="idle">MIDI ocioso</div></div>
+                <button type="button" id="live-midi-mon" class="ls-mon" onclick="showLastMidiMon()" title="Monitor MIDI ocioso · toque para ver o último evento"><span class="ls-mon-tag">MIDI</span><span class="ls-mon-ch"><i id="midi-led-out" class="ls-led"></i>OUT</span><span class="ls-mon-ch"><i id="midi-led-in" class="ls-led"></i>IN</span></button>
             </div>
 
             <footer class="ls-foot">
@@ -599,6 +632,18 @@
                             Aprender
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <div id="android-ble-midi-box" class="hidden mt-4 bg-slate-950 p-4 rounded-xl border border-cyan-500/30">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-sm font-bold text-white block">🔵 Pedal Bluetooth MIDI (BLE MIDI)</span>
+                        <span class="text-xs text-slate-400">Conecta pedais MIDI sem fio (ex.: M-Vave Chocolate Plus) direto ao app Android.</span>
+                    </div>
+                    <button type="button" onclick="openAndroidBleMidi()" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0">
+                        Conectar BLE MIDI
+                    </button>
                 </div>
             </div>
 
@@ -1146,25 +1191,129 @@
         }
 
         /* ==========================================================================
+           PONTE NATIVA ANDROID MIDI (USB + BLE MIDI + SYSEX VIA ANDROID.MEDIA.MIDI)
+           ========================================================================== */
+        let _androidMidiAccess = null;
+        function createAndroidMidiAccess() {
+            if (_androidMidiAccess) return _androidMidiAccess;
+            const outputPorts = new Map();
+            const inputPorts = new Map();
+            const access = {
+                outputs: outputPorts,
+                inputs: inputPorts,
+                sysexEnabled: true,
+                onstatechange: null
+            };
+
+            function syncPorts() {
+                if (!window.AndroidMidi) return;
+                let parsed = { outputs: [], inputs: [] };
+                try { parsed = JSON.parse(window.AndroidMidi.getPortsJson() || '{}'); } catch (e) {}
+
+                outputPorts.clear();
+                (parsed.outputs || []).forEach(p => {
+                    outputPorts.set(p.id, {
+                        id: p.id,
+                        name: p.name || 'Porta MIDI OUT',
+                        manufacturer: p.manufacturer || '',
+                        type: 'output',
+                        state: 'connected',
+                        send: (bytes) => {
+                            if (window.AndroidMidi) {
+                                window.AndroidMidi.send(p.id, JSON.stringify(Array.from(bytes)));
+                            }
+                        }
+                    });
+                });
+
+                const nextInIds = new Set((parsed.inputs || []).map(p => p.id));
+                for (const oldId of Array.from(inputPorts.keys())) {
+                    if (!nextInIds.has(oldId)) inputPorts.delete(oldId);
+                }
+                (parsed.inputs || []).forEach(p => {
+                    const existing = inputPorts.get(p.id);
+                    if (existing) {
+                        existing.name = p.name || 'Porta MIDI IN';
+                        existing.manufacturer = p.manufacturer || '';
+                        existing.state = 'connected';
+                    } else {
+                        inputPorts.set(p.id, {
+                            id: p.id,
+                            name: p.name || 'Porta MIDI IN',
+                            manufacturer: p.manufacturer || '',
+                            type: 'input',
+                            state: 'connected',
+                            onmidimessage: null
+                        });
+                    }
+                });
+            }
+
+            window.__androidMidiReceive = (portId, bytes) => {
+                const inp = inputPorts.get(portId);
+                if (inp && typeof inp.onmidimessage === 'function') {
+                    inp.onmidimessage({ data: new Uint8Array(bytes), target: inp });
+                }
+            };
+
+            window.__androidMidiStateChanged = () => {
+                syncPorts();
+                if (typeof access.onstatechange === 'function') {
+                    access.onstatechange({ target: access });
+                }
+            };
+
+            syncPorts();
+            _androidMidiAccess = access;
+            return access;
+        }
+
+        function installAndroidMidiPolyfill() {
+            if (!window.AndroidMidi || typeof navigator === 'undefined') return;
+            const requestFn = async () => createAndroidMidiAccess();
+            try {
+                Object.defineProperty(navigator, 'requestMIDIAccess', {
+                    configurable: true,
+                    writable: true,
+                    value: requestFn
+                });
+            } catch (e) {
+                try { navigator.requestMIDIAccess = requestFn; } catch (err) {}
+            }
+        }
+        installAndroidMidiPolyfill();
+
+        /* ==========================================================================
            INTEGRAÇÃO WEB MIDI API (PARA CONEXÃO USB OTG OU BLUETOOTH MIDI + SYSEX)
            ========================================================================== */
         async function initWebMIDI() {
             const dot = document.getElementById('midi-status-dot');
 
-            if (!navigator.requestMIDIAccess) {
+            if (window.AndroidMidi) {
+                installAndroidMidiPolyfill();
+                if (typeof window.AndroidMidi.refresh === 'function') {
+                    try { window.AndroidMidi.refresh(); } catch (e) {}
+                }
+            }
+
+            const requestMidi = window.AndroidMidi
+                ? async () => createAndroidMidiAccess()
+                : (navigator.requestMIDIAccess ? (opts) => navigator.requestMIDIAccess(opts) : null);
+
+            if (!requestMidi) {
                 dot.className = 'w-2 h-2 rounded-full bg-juno-500';
                 return;
             }
 
             try {
                 // Solicita sysex: true para permitir ler e gravar Performances do Juno-Stage via RQ1/DT1
-                midiAccess = await navigator.requestMIDIAccess({ sysex: true });
+                midiAccess = await requestMidi({ sysex: true });
                 updateMidiPorts();
                 midiAccess.onstatechange = updateMidiPorts;
             } catch (err) {
                 try {
                     // Fallback caso o navegador bloqueie SysEx inicialmente
-                    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+                    midiAccess = await requestMidi({ sysex: false });
                     updateMidiPorts();
                     midiAccess.onstatechange = updateMidiPorts;
                 } catch (e) {
@@ -1468,8 +1617,8 @@
         function sendStudioPatch() { triggerSceneMIDI({ mode: 'patch', midiCommands: [patchCommand()] }); }
         function saveStudioPatchToCurrentScene() { openSaveTargetPicker('patch'); }
 
-        // ===== Monitor MIDI discreto (modo Ao Vivo) =====
-        const _mon = []; let _monTimer = null;
+        // ===== Monitor MIDI estilo módulo Roland (LEDs OUT / IN) =====
+        const _mon = []; let _monTimer = null, _ledOutTimer = null, _ledInTimer = null;
         function hexB(b) { return b.toString(16).toUpperCase().padStart(2, '0'); }
         function midiDecode(b) {
             const st = b[0] & 0xF0, ch = (b[0] & 0x0F) + 1;
@@ -1481,13 +1630,39 @@
             if (st === 0xC0) return `PC ${b[1] + 1} · ch${ch}`;
             return b.map(hexB).join(' ');
         }
+        function flashMidiLed(dir) {
+            if (dir === 'OUT' || dir === 'SIM') {
+                const outEl = document.getElementById('midi-led-out');
+                if (!outEl) return;
+                outEl.className = 'ls-led ' + (dir === 'SIM' ? 'sim' : 'tx');
+                clearTimeout(_ledOutTimer);
+                _ledOutTimer = setTimeout(() => { outEl.className = 'ls-led'; }, dir === 'SIM' ? 180 : 160);
+                return;
+            }
+            const inEl = document.getElementById('midi-led-in');
+            if (!inEl) return;
+            const isErr = dir === 'ERR';
+            inEl.className = 'ls-led ' + (isErr ? 'err' : 'rx');
+            clearTimeout(_ledInTimer);
+            _ledInTimer = setTimeout(() => { inEl.className = 'ls-led'; }, isErr ? 900 : 160);
+        }
         function midiMonText(dir, txt) {
             _mon.unshift({ dir, txt }); if (_mon.length > 3) _mon.pop();
+            flashMidiLed(dir);
             if (!_monTimer) _monTimer = setTimeout(() => { _monTimer = null; renderMidiMon(); }, 80);
         }
         function renderMidiMon() {
             const el = document.getElementById('live-midi-mon'); if (!el) return;
-            el.innerHTML = _mon.length ? _mon.map((m, i) => `<div class="${m.dir.toLowerCase()}" style="opacity:${1 - i * 0.3}">${{ IN: '◀', OUT: '▶', OK: '✓', ERR: '⚠' }[m.dir] || '◇'} ${escapeHtml(m.txt)}</div>`).join('') : '<div class="idle">MIDI ocioso</div>';
+            const labels = { IN: '◀', OUT: '▶', OK: '✓', ERR: '⚠', SIM: '◇' };
+            el.title = _mon.length
+                ? _mon.map(m => `${labels[m.dir] || '◇'} ${m.txt}`).join(' | ')
+                : 'Monitor MIDI ocioso · toque para ver o último evento';
+        }
+        function showLastMidiMon() {
+            if (!_mon.length) { showToast('MIDI ocioso (nenhum evento recente).'); return; }
+            const labels = { IN: '◀ IN', OUT: '▶ OUT', OK: '✓ OK', ERR: '⚠ ERRO', SIM: '◇ SIM' };
+            const last = _mon[0];
+            showToast(`MIDI ${labels[last.dir] || last.dir}: ${last.txt}`);
         }
         function midiTx(bytes) {
             if (!selectedMidiOutput) return;
@@ -1979,6 +2154,14 @@
         /* ==========================================================================
            TELA 1: GERENCIAMENTO DE SETLISTS
            ========================================================================== */
+        const SETLIST_ICONS = {
+            edit: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+            duplicate: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+            trash: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>',
+            midi: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+            play: '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>'
+        };
+
         function renderSetlistsScreen() {
             const grid = document.getElementById('setlists-grid');
             grid.innerHTML = '';
@@ -2006,24 +2189,25 @@
                     </div>
 
                     <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="openSetlistModal('${setlist.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
-                                ✎ Nome
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openSetlistModal('${setlist.id}')" title="Editar nome e descrição" aria-label="Editar nome e descrição" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                ${SETLIST_ICONS.edit}
                             </button>
-                            <button onclick="duplicateSetlist('${setlist.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold" title="Duplicar o setlist inteiro">⧉</button>
-                            <button onclick="deleteSetlist('${setlist.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 hover:text-rose-400 text-slate-400 text-xs font-semibold">
-                                🗑
+                            <button onclick="duplicateSetlist('${setlist.id}')" title="Duplicar setlist" aria-label="Duplicar setlist" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                ${SETLIST_ICONS.duplicate}
+                            </button>
+                            <button onclick="deleteSetlist('${setlist.id}')" title="Excluir setlist" aria-label="Excluir setlist" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-rose-950 hover:text-rose-400 hover:border-rose-500/60 text-slate-400 border border-slate-700/80 inline-flex items-center justify-center shrink-0 transition-colors">
+                                ${SETLIST_ICONS.trash}
+                            </button>
+                            <button onclick="openSetlistInEditor('${setlist.id}')" title="Configurar MIDI" aria-label="Configurar MIDI" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 inline-flex items-center justify-center shrink-0 transition-colors">
+                                ${SETLIST_ICONS.midi}
                             </button>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <button onclick="openSetlistInEditor('${setlist.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">
-                                ⚙ Configurar MIDI
-                            </button>
-                            <button onclick="openSetlistInLive('${setlist.id}')" class="px-4 py-2 rounded-xl bg-juno-500 hover:bg-juno-400 text-white text-xs font-black">
-                                ▶ Tocar Ao Vivo
-                            </button>
-                        </div>
+                        <button onclick="openSetlistInLive('${setlist.id}')" class="h-10 px-4 rounded-xl bg-juno-500 hover:bg-juno-400 text-white text-xs font-black tracking-wide inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow-lg shadow-juno-500/20 transition-colors">
+                            ${SETLIST_ICONS.play}
+                            <span>Ao Vivo</span>
+                        </button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -3318,7 +3502,7 @@
             document.getElementById('live-song-bpm').innerHTML = segHTML(song.bpm || 120, 3);
             setT('live-song-notes', song.notes ? '· ' + song.notes : '');
             const dot = document.getElementById('live-bpm-dot');
-            if (dot) dot.style.animation = `pulse-bpm ${60 / (parseInt(song.bpm) || 120)}s infinite ease-in-out`;
+            if (dot) dot.style.animation = `pulse-bpm ${60 / (parseInt(song.bpm) || 120)}s infinite linear`;
 
             // Trilho de páginas (cada música = uma página)
             const rail = document.getElementById('live-page-rail');
@@ -3479,6 +3663,18 @@
                 if (b) { b.textContent = 'Aprender'; b.className = 'bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg text-xs font-bold'; }
             });
             const inv = document.getElementById('pedal-cc-invert'); if (inv) inv.checked = !!appData.settings.pedalCCInvert;
+            const bleBox = document.getElementById('android-ble-midi-box');
+            if (bleBox) {
+                const hasBle = !!(window.AndroidApp && typeof window.AndroidApp.openBleMidi === 'function');
+                bleBox.classList.toggle('hidden', !hasBle);
+            }
+        }
+        function openAndroidBleMidi() {
+            if (window.AndroidApp && typeof window.AndroidApp.openBleMidi === 'function') {
+                window.AndroidApp.openBleMidi();
+            } else {
+                showToast('Bluetooth MIDI nativo disponível apenas no app Android.');
+            }
         }
 
         // ===== PEDAL MIDI (porta CONTROL do teclado -> CC -> app) =====
@@ -3723,10 +3919,16 @@
            UTILITÁRIOS: BACKUP JSON, TELA CHEIA, WAKE LOCK E MODAIS
            ========================================================================== */
         function exportData() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const fileName = `juno_stage_setlists_${new Date().toISOString().slice(0,10)}.json`;
+            const jsonText = JSON.stringify(appData, null, 2);
+            if (window.AndroidApp && typeof window.AndroidApp.saveJsonFile === 'function') {
+                window.AndroidApp.saveJsonFile(fileName, jsonText);
+                return;
+            }
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonText);
             const a = document.createElement('a');
             a.setAttribute("href", dataStr);
-            a.setAttribute("download", `juno_stage_setlists_${new Date().toISOString().slice(0,10)}.json`);
+            a.setAttribute("download", fileName);
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -3808,6 +4010,10 @@
         }
 
         function toggleFullScreen() {
+            if (window.AndroidApp && typeof window.AndroidApp.toggleFullscreen === 'function') {
+                window.AndroidApp.toggleFullscreen();
+                return;
+            }
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {});
             } else {
@@ -3836,7 +4042,7 @@
             if (document.visibilityState === 'visible') requestWakeLock();
         });
 
-        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        if (!window.AndroidApp && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js').catch(() => {});
                 // Service worker ativo = arquivos já guardados no cache (o cache é feito na instalação)
@@ -3853,7 +4059,7 @@
 
         // Pede armazenamento persistente para o Android não apagar os setlists por falta de espaço
         try {
-            if (navigator.storage && navigator.storage.persist) {
+            if (!window.AndroidApp && navigator.storage && navigator.storage.persist) {
                 navigator.storage.persist().then(ok => {
                     if (!ok) setTimeout(() => showToast('⚠ Armazenamento não protegido. Faça o Backup JSON dos setlists.'), 4000);
                 });
@@ -3966,9 +4172,14 @@
         }
         function downloadSnapshot(id) {
             const snap = histLoad().find(x => x.id === id); if (!snap) return;
+            const fileName = 'juno_stage_ponto_' + new Date(snap.t).toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json';
+            if (window.AndroidApp && typeof window.AndroidApp.saveJsonFile === 'function') {
+                window.AndroidApp.saveJsonFile(fileName, snap.data);
+                return;
+            }
             const a = document.createElement('a');
             a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(snap.data);
-            a.download = 'juno_stage_ponto_' + new Date(snap.t).toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json';
+            a.download = fileName;
             document.body.appendChild(a); a.click(); a.remove();
         }
 
