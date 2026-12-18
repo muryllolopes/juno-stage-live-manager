@@ -193,7 +193,7 @@
 
     <!-- BARRA DE TOPO GLOBAL (Status MIDI, Bluetooth, Tela Cheia e Navegação) -->
     <header class="jh">
-        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v17</span></div>
+        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v18</span></div>
         <nav class="jh-tabs">
             <button onclick="switchScreen('setlists')" id="tab-setlists" class="jh-tab on"><i>1</i>Setlists</button>
             <button onclick="switchScreen('editor')" id="tab-editor" class="jh-tab"><i>2</i>Editor</button>
@@ -551,19 +551,6 @@
             <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-sm font-bold text-white block">Avançar Cena (Próxima)</span>
-                        <span class="text-xs text-slate-400">Avança para a próxima cena ou próxima música</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="key-display-nextScene" class="mono text-xs bg-slate-800 text-juno-400 px-3 py-1.5 rounded-lg border border-slate-700">PageDown / ArrowRight</span>
-                        <button onclick="startKeyLearn('nextScene')" id="btn-learn-nextScene" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">
-                            Aprender
-                        </button>
-                    </div>
-                </div>
-
-                <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
-                    <div>
                         <span class="text-sm font-bold text-white block">Voltar Cena (Anterior)</span>
                         <span class="text-xs text-slate-400">Retorna para a cena anterior</span>
                     </div>
@@ -577,12 +564,38 @@
 
                 <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
                     <div>
+                        <span class="text-sm font-bold text-white block">Avançar Cena (Próxima)</span>
+                        <span class="text-xs text-slate-400">Avança para a próxima cena ou próxima música</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="key-display-nextScene" class="mono text-xs bg-slate-800 text-juno-400 px-3 py-1.5 rounded-lg border border-slate-700">PageDown / ArrowRight / Space</span>
+                        <button onclick="startKeyLearn('nextScene')" id="btn-learn-nextScene" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">
+                            Aprender
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
+                    <div>
                         <span class="text-sm font-bold text-white block">Próxima Música Direto</span>
                         <span class="text-xs text-slate-400">Pula imediatamente para a próxima música</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span id="key-display-nextSong" class="mono text-xs bg-slate-800 text-juno-400 px-3 py-1.5 rounded-lg border border-slate-700">ArrowDown</span>
                         <button onclick="startKeyLearn('nextSong')" id="btn-learn-nextSong" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">
+                            Aprender
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
+                    <div>
+                        <span class="text-sm font-bold text-white block">Pânico (Silenciar Tudo)</span>
+                        <span class="text-xs text-slate-400">Envia All Notes Off e All Sound Off nos 16 canais</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="key-display-panic" class="mono text-xs bg-slate-800 text-juno-400 px-3 py-1.5 rounded-lg border border-slate-700">Esc</span>
+                        <button onclick="startKeyLearn('panic')" id="btn-learn-panic" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">
                             Aprender
                         </button>
                     </div>
@@ -904,6 +917,20 @@
         /* ==========================================================================
            ESTADO GLOBAL DA APLICAÇÃO
            ========================================================================== */
+        const DEFAULT_PEDAL_KEYS = {
+            prevScene: ['PageUp', 'ArrowLeft'],
+            nextScene: ['PageDown', 'ArrowRight', ' '],
+            nextSong: ['ArrowDown'],
+            panic: ['Escape']
+        };
+        const PEDAL_KEY_ACTIONS = ['prevScene', 'nextScene', 'nextSong', 'panic'];
+        const PEDAL_ACTION_LABELS = {
+            prevScene: 'Voltar Cena',
+            nextScene: 'Avançar Cena',
+            nextSong: 'Próxima Música',
+            panic: 'Pânico'
+        };
+
         let appData = {
             setlists: [],
             activeSetlistId: null,
@@ -912,12 +939,31 @@
             settings: {
                 autoAdvanceSong: true,
                 pedalKeys: {
-                    nextScene: ['PageDown', 'ArrowRight', ' '],
-                    prevScene: ['PageUp', 'ArrowLeft'],
-                    nextSong: ['ArrowDown']
+                    prevScene: [...DEFAULT_PEDAL_KEYS.prevScene],
+                    nextScene: [...DEFAULT_PEDAL_KEYS.nextScene],
+                    nextSong: [...DEFAULT_PEDAL_KEYS.nextSong],
+                    panic: [...DEFAULT_PEDAL_KEYS.panic]
                 }
             }
         };
+
+        function ensurePedalKeys() {
+            if (!appData.settings || typeof appData.settings !== 'object') appData.settings = { autoAdvanceSong: true };
+            if (!appData.settings.pedalKeys || typeof appData.settings.pedalKeys !== 'object') appData.settings.pedalKeys = {};
+            const pk = appData.settings.pedalKeys;
+            PEDAL_KEY_ACTIONS.forEach(action => {
+                if (!Array.isArray(pk[action]) || pk[action].length === 0) {
+                    pk[action] = [...DEFAULT_PEDAL_KEYS[action]];
+                }
+            });
+            return pk;
+        }
+
+        function formatPedalKeyLabel(k) {
+            if (k === ' ') return 'Space';
+            if (k === 'Escape') return 'Esc';
+            return k;
+        }
 
         let midiAccess = null;
         let selectedMidiOutput = null;
@@ -996,6 +1042,7 @@
         }
 
         function loadStorage() {
+            ensurePedalKeys();
             if (!appData.setlists || appData.setlists.length === 0) {
                 appData.setlists = createDefaultData();
                 appData.activeSetlistId = appData.setlists[0].id;
@@ -3401,6 +3448,9 @@
            CONTROLE POR PEDAL BLUETOOTH / TECLADO EXTERNO
            ========================================================================== */
         function startKeyLearn(actionName) {
+            learningCC = null;
+            learningAction = null;
+            updatePedalModalUI();
             learningAction = actionName;
             const btn = document.getElementById(`btn-learn-${actionName}`);
             if (btn) {
@@ -3410,11 +3460,12 @@
         }
 
         function updatePedalModalUI() {
-            ['nextScene', 'prevScene', 'nextSong'].forEach(action => {
+            const pk = ensurePedalKeys();
+            PEDAL_KEY_ACTIONS.forEach(action => {
                 const el = document.getElementById(`key-display-${action}`);
                 const btn = document.getElementById(`btn-learn-${action}`);
-                if (el && appData.settings.pedalKeys[action]) {
-                    el.textContent = appData.settings.pedalKeys[action].map(k => k === ' ' ? 'Space' : k).join(' / ');
+                if (el && pk[action]) {
+                    el.textContent = pk[action].map(formatPedalKeyLabel).join(' / ');
                 }
                 if (btn) {
                     btn.textContent = 'Aprender';
@@ -3435,7 +3486,10 @@
         const CC_PROTECTED = [0, 1, 6, 7, 10, 11, 32, 38, 64, 65, 66, 67, 91, 93, 98, 99, 100, 101, 120, 121, 123, 124, 125, 126, 127];
         function pedalCC() { const s = appData.settings; if (!s.pedalCC) s.pedalCC = {}; return s.pedalCC; }
         function startCCLearn(action) {
-            learningCC = action; learningAction = null;
+            learningAction = null;
+            learningCC = null;
+            updatePedalModalUI();
+            learningCC = action;
             const b = document.getElementById('btn-learn-cc-' + action);
             if (b) { b.textContent = 'Pise no Pedal...'; b.className = 'bg-juno-500 text-white px-3 py-1.5 rounded-lg text-xs font-black animate-pulse'; }
         }
@@ -3609,32 +3663,59 @@
             saveStorage();
         }
 
+        let _keyLastFire = 0;
         window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+
             // Se estiver aprendendo um botão do pedal Bluetooth
             if (learningAction) {
+                if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
                 e.preventDefault();
-                appData.settings.pedalKeys[learningAction] = [e.key];
+                const pk = ensurePedalKeys();
+                const learnedAction = learningAction;
+                pk[learnedAction] = [e.key];
                 learningAction = null;
                 saveStorage();
                 updatePedalModalUI();
+                const conflict = PEDAL_KEY_ACTIONS.find(a => a !== learnedAction && pk[a].includes(e.key));
+                const keyLabel = formatPedalKeyLabel(e.key);
+                if (conflict) {
+                    showToast(`⚠ Tecla "${keyLabel}" salva em ${PEDAL_ACTION_LABELS[learnedAction]}, mas também está em ${PEDAL_ACTION_LABELS[conflict]}.`);
+                } else {
+                    showToast(`Pedal: "${keyLabel}" mapeado para ${PEDAL_ACTION_LABELS[learnedAction]}.`);
+                }
                 return;
             }
 
-            // Ignora atalhos se o usuário estiver digitando em um campo de texto
+            // Ignora atalhos se o usuário estiver digitando em um campo de texto ou com algum modal aberto
             if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            if (document.querySelector('[id$="-modal"]:not(.hidden)')) return;
 
             const isLiveVisible = !document.getElementById('screen-live').classList.contains('hidden');
             if (!isLiveVisible) return;
 
-            if (appData.settings.pedalKeys.nextScene.includes(e.key)) {
-                e.preventDefault();
-                nextScene();
-            } else if (appData.settings.pedalKeys.prevScene.includes(e.key)) {
-                e.preventDefault();
+            const pk = ensurePedalKeys();
+            const action = PEDAL_KEY_ACTIONS.find(a => pk[a].includes(e.key));
+            if (!action) return;
+
+            e.preventDefault();
+            const now = Date.now();
+            if (now - _keyLastFire < 180) return;
+            _keyLastFire = now;
+
+            if (document.activeElement && typeof document.activeElement.blur === 'function' && document.activeElement.tagName === 'BUTTON') {
+                document.activeElement.blur();
+            }
+
+            if (action === 'prevScene') {
                 prevScene();
-            } else if (appData.settings.pedalKeys.nextSong.includes(e.key)) {
-                e.preventDefault();
+            } else if (action === 'nextScene') {
+                nextScene();
+            } else if (action === 'nextSong') {
                 nextSong();
+            } else if (action === 'panic') {
+                panicAll();
+                if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
             }
         });
 
@@ -3697,6 +3778,7 @@
                     const imported = JSON.parse(e.target.result);
                     if (imported.setlists && Array.isArray(imported.setlists)) {
                         appData = imported;
+                        ensurePedalKeys();
                         saveStorage();
                         renderSetlistsScreen();
                         showToast('Backup importado com sucesso!');
@@ -3722,6 +3804,7 @@
             el.classList.add('hidden');
             el.classList.remove('flex');
             learningAction = null;
+            learningCC = null;
         }
 
         function toggleFullScreen() {

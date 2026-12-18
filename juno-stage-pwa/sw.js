@@ -1,6 +1,6 @@
 // Estratégia: rede primeiro (sempre a versão mais nova quando o servidor está ligado) e cache como reserva (modo offline).
 // Para forçar todos os aparelhos a baixar tudo de novo, troque o número em V.
-const V = 'juno-stage-v17';
+const V = 'juno-stage-v18';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(
