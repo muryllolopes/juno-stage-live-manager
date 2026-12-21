@@ -1703,6 +1703,7 @@
 
         const JUNO_PORT_RE = /juno|roland/i;
         const CTRL_PORT_RE = /minilab|arturia|mpk|oxygen|launchkey|controller/i;
+        const CTRL_AUX_PORT_RE = /\b(mcu|hui|alv|daw)\b/i;
         const NON_JUNO_RE = /minilab|arturia|chocolate|mpk|oxygen|launchkey|controller/i;
 
         function bindMidiInputHandler(port) {
@@ -1872,7 +1873,8 @@
                 chosen = list.find(p => (p.name || '') === ctrl.preferredPortName);
             }
             if (!chosen) {
-                chosen = list.find(p => p.id !== junoId && CTRL_PORT_RE.test(p.name || ''));
+                chosen = list.find(p => p.id !== junoId && CTRL_PORT_RE.test(p.name || '') && !CTRL_AUX_PORT_RE.test(p.name || ''))
+                    || list.find(p => p.id !== junoId && CTRL_PORT_RE.test(p.name || ''));
             }
             selectControllerInput(chosen ? chosen.id : '', false);
         }
@@ -5495,11 +5497,11 @@
                 knobMode: 'absolute',
                 padMode: 'gate',
                 slots: [
-                    { pad: { type: 'note', num: 36 }, vol: { type: 'cc', num: 82 }, cutoff: { type: 'cc', num: 74 } },
-                    { pad: { type: 'note', num: 37 }, vol: { type: 'cc', num: 83 }, cutoff: { type: 'cc', num: 71 } },
-                    { pad: { type: 'note', num: 38 }, vol: { type: 'cc', num: 85 }, cutoff: { type: 'cc', num: 76 } },
-                    { pad: { type: 'note', num: 39 }, vol: { type: 'cc', num: 17 }, cutoff: { type: 'cc', num: 77 } },
-                    { pad: { type: 'note', num: 40 }, vol: { type: 'cc', num: 18 }, cutoff: { type: 'cc', num: 93 } },
+                    { pad: { type: 'note', num: 36, ch: 10 }, vol: { type: 'cc', num: 82 }, cutoff: { type: 'cc', num: 74 } },
+                    { pad: { type: 'note', num: 37, ch: 10 }, vol: { type: 'cc', num: 83 }, cutoff: { type: 'cc', num: 71 } },
+                    { pad: { type: 'note', num: 38, ch: 10 }, vol: { type: 'cc', num: 85 }, cutoff: { type: 'cc', num: 76 } },
+                    { pad: { type: 'note', num: 39, ch: 10 }, vol: { type: 'cc', num: 17 }, cutoff: { type: 'cc', num: 77 } },
+                    { pad: { type: 'note', num: 40, ch: 10 }, vol: { type: 'cc', num: 18 }, cutoff: { type: 'cc', num: 93 } },
                     { pad: null, vol: null, cutoff: null },
                 ],
             },
@@ -5511,8 +5513,15 @@
             const base = [];
             for (let i = 0; i < 6; i++) {
                 const s = (slots && slots[i]) || {};
+                let pad = null;
+                if (s.pad && Number.isInteger(s.pad.num)) {
+                    pad = { type: s.pad.type === 'note' ? 'note' : 'cc', num: s.pad.num };
+                    if (pad.type === 'note' && Number.isInteger(s.pad.ch) && s.pad.ch >= 1 && s.pad.ch <= 16) {
+                        pad.ch = s.pad.ch;
+                    }
+                }
                 base.push({
-                    pad: s.pad && Number.isInteger(s.pad.num) ? { type: s.pad.type === 'note' ? 'note' : 'cc', num: s.pad.num } : null,
+                    pad,
                     vol: s.vol && Number.isInteger(s.vol.num) ? { type: 'cc', num: s.vol.num } : null,
                     cutoff: s.cutoff && Number.isInteger(s.cutoff.num) ? { type: 'cc', num: s.cutoff.num } : null,
                 });
@@ -5554,7 +5563,11 @@
 
         function formatCtrlMapping(entry) {
             if (!entry || !Number.isInteger(entry.num)) return '—';
-            if (entry.type === 'note') return `Nota ${midiNoteToName(entry.num)} (${entry.num})`;
+            if (entry.type === 'note') {
+                return entry.ch
+                    ? `Nota ${midiNoteToName(entry.num)} (CH${entry.ch})`
+                    : `Nota ${midiNoteToName(entry.num)} (${entry.num})`;
+            }
             return `CC ${entry.num}`;
         }
 
@@ -5761,7 +5774,7 @@
                     if (status === 0xB0 && d2 >= 64) {
                         ctrl.slots[slotIdx].pad = { type: 'cc', num: d1 };
                     } else if (status === 0x90 && d2 > 0) {
-                        ctrl.slots[slotIdx].pad = { type: 'note', num: d1 };
+                        ctrl.slots[slotIdx].pad = { type: 'note', num: d1, ch };
                     } else {
                         return;
                     }
@@ -5794,14 +5807,22 @@
 
                     // Pad (ON / OFF · soa)
                     if (slot.pad && slot.pad.num === d1) {
-                        const isPadNote = slot.pad.type === 'note' && status === 0x90 && d2 > 0 && (chMatches || ch === 10);
-                        const isPadCC = slot.pad.type === 'cc' && status === 0xB0 && chMatches;
-                        if (isPadNote || isPadCC) {
+                        const padChOk = slot.pad.type === 'note'
+                            ? (slot.pad.ch ? (ch === slot.pad.ch) : (chMatches || ch === 10))
+                            : chMatches;
+                        const isPadNoteOn = slot.pad.type === 'note' && padChOk && status === 0x90 && d2 > 0;
+                        const isPadNoteOff = slot.pad.type === 'note' && padChOk && (status === 0x80 || (status === 0x90 && d2 === 0));
+                        const isPadCC = slot.pad.type === 'cc' && status === 0xB0 && padChOk;
+                        if (isPadNoteOff) {
+                            consumed = true;
+                            break;
+                        }
+                        if (isPadNoteOn || isPadCC) {
                             consumed = true;
                             if (isLiveVisible && !isModalOpen && mx[i]) {
                                 const st = getMixState(scene, mx[i]);
-                                if (isPadNote || ctrl.padMode === 'gate') {
-                                    if (isPadNote || d2 >= 64) {
+                                if (isPadNoteOn || ctrl.padMode === 'gate') {
+                                    if (isPadNoteOn || d2 >= 64) {
                                         const now = Date.now();
                                         if (now - (_ctrlPadLastFire[i] || 0) >= 120) {
                                             _ctrlPadLastFire[i] = now;

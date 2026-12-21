@@ -737,6 +737,18 @@ async function testControllerBridge(scriptCode) {
     type: 'output',
     send: () => {},
   };
+  const minilabAlvIn = {
+    id: 'in-minilab-alv',
+    name: 'Arturia MiniLab 3 ALV',
+    type: 'input',
+    onmidimessage: null,
+  };
+  const minilabMcuIn = {
+    id: 'in-minilab-mcu',
+    name: 'Arturia MiniLab 3 MCU',
+    type: 'input',
+    onmidimessage: null,
+  };
   const minilabIn = {
     id: 'in-minilab',
     name: 'Arturia MiniLab 3 MIDI',
@@ -756,6 +768,8 @@ async function testControllerBridge(scriptCode) {
       ['out-juno', junoOut],
     ]),
     inputs: new Map([
+      ['in-minilab-alv', minilabAlvIn],
+      ['in-minilab-mcu', minilabMcuIn],
       ['in-minilab', minilabIn],
       ['in-juno', junoIn],
     ]),
@@ -858,11 +872,26 @@ async function testControllerBridge(scriptCode) {
   minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 41, 63]) });
   assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).cutoff, 21, 'Knob 2 relativo (-1) deve voltar para 21');
 
-  // 4. Preset minilab3_factory: Pad Note On (CH10 Note 36) + Knob Absoluto (CC 74 = 95)
+  // 4. Preset minilab3_factory: separacao estrita entre teclas CH1 e Pads CH10 + Knob Absoluto (CC 74 = 95)
   ctx.applyControllerPreset('minilab3_factory');
+  ctx.updateControllerThruSetting('thruEnabled', true);
+  ctx.updateControllerThruSetting('thruOutChannel', 16);
   env.advanceTime(200);
-  minilabIn.onmidimessage({ data: new Uint8Array([0x99, 36, 100]) });
-  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).on, false, 'Preset fabrica: Pad Note 36 deve alternar P1 para OFF');
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0x90, 36, 100]) }); // Tecla C2 no CH1 -> deve passar no Thru e NAO alternar P1
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).on, true, 'Tecla Note 36 no CH1 nao deve alternar P1');
+  assert.deepStrictEqual(sentToJuno, [[0x9F, 36, 100]], 'Tecla Note 36 no CH1 deve passar pelo MIDI Thru no CH16');
+
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0x99, 36, 100]) }); // Pad 1 no CH10 -> alterna P1 e NAO vaza no Thru
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).on, false, 'Preset fabrica: Pad Note 36 no CH10 deve alternar P1 para OFF');
+  assert(!sentToJuno.some(m => m[0] === 0x9F && m[1] === 36), 'Note On do Pad CH10 nao deve vazar no MIDI Thru');
+
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0x89, 36, 0]) }); // Note Off do Pad no CH10 -> NAO vaza no Thru
+  assert.strictEqual(sentToJuno.length, 0, 'Note Off do Pad CH10 nao deve vazar no MIDI Thru');
+
+  ctx.updateControllerThruSetting('thruEnabled', false);
   minilabIn.onmidimessage({ data: new Uint8Array([0xB0, 74, 95]) });
   assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).cutoff, 95, 'Preset fabrica: Knob CC 74 absoluto deve ajustar cutoff para 95');
 
