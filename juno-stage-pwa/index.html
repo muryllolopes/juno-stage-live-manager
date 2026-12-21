@@ -117,9 +117,14 @@
         .jh-btn{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:10px;background:#1c1d20;border:1px solid #34363c;color:#d6d9de;font-size:12px;font-weight:700}
         .jh-btn:hover{background:#26272b}
         .jh-cfg{position:relative;flex-shrink:0}
-        .jh-gear{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#1c1d20;border:1px solid #34363c;color:#cfd2d8;transition:background .12s,border-color .12s,color .12s}
+        .jh-gear{position:relative;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#1c1d20;border:1px solid #34363c;color:#cfd2d8;transition:background .12s,border-color .12s,color .12s}
         .jh-gear:hover{background:#26272b;color:#fff}
         .jh-gear.on{border-color:#e0202e;background:#261618;color:#fff;box-shadow:0 0 12px rgba(224,32,46,.35)}
+        .jh-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:9999px;border:1.5px solid #131416;background:#6b6f78;pointer-events:none}
+        .jh-dot.ok{background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.75)}
+        .jh-dot.sync{background:#22d3ee;box-shadow:0 0 6px rgba(34,211,238,.8);animation:pulse 1.1s ease-in-out infinite}
+        .jh-dot.warn{background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,.8)}
+        .jh-dot.err{background:#f43f5e;box-shadow:0 0 6px rgba(244,63,94,.8)}
         .jh-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:236px;padding:6px;background:#141416;border:1px solid #2e3035;border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.68);display:flex;flex-direction:column;gap:4px;z-index:45}
         .jh-menu.hidden{display:none}
         .jh-menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;text-align:left;color:#dcdee3;font-size:13px;font-weight:700;transition:background .12s,color .12s}
@@ -230,12 +235,12 @@
         .mxs-tools button{padding:10px 6px;border-radius:10px;font-weight:700;font-size:11px;background:#1c1d20;border:1px solid #34363c;color:#cfd2d8}
         [data-c="amber"]{--c:#f59e0b}[data-c="cyan"]{--c:#22d3ee}[data-c="emerald"]{--c:#10b981}[data-c="purple"]{--c:#a855f7}[data-c="rose"]{--c:#f43f5e}
     </style>
-<style id="tw-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.col-span-12{grid-column:span 12/span 12}.col-span-2{grid-column:span 2/span 2}.col-span-4{grid-column:span 4/span 4}.m-auto{margin:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-2\/5{height:40%}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-3\/5{height:60%}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-\[18px\]{height:18px}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-0{min-height:0}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-\[18px\]{width:18px}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0}.min-w-\[340px\]{min-width:340px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-cyan-500\/40{border-color:rgba(6,182,212,.4)}.border-cyan-500\/60{border-color:rgba(6,182,212,.6)}.border-cyan-900{--tw-border-opacity:1;border-color:rgb(22 78 99/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-emerald-600\/50{border-color:rgba(5,150,105,.5)}.border-juno-300{--tw-border-opacity:1;border-color:rgb(255 144 150/var(--tw-border-opacity,1))}.border-juno-400{--tw-border-opacity:1;border-color:rgb(255 90 100/var(--tw-border-opacity,1))}.border-juno-500{--tw-border-opacity:1;border-color:rgb(224 32 46/var(--tw-border-opacity,1))}.border-juno-500\/30{border-color:rgba(224,32,46,.3)}.border-juno-500\/40{border-color:rgba(224,32,46,.4)}.border-juno-500\/80{border-color:rgba(224,32,46,.8)}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254/var(--tw-border-opacity,1))}.border-purple-500\/60{border-color:rgba(168,85,247,.6)}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500\/60{border-color:rgba(244,63,94,.6)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(46 48 53/var(--tw-border-opacity,1))}.border-slate-700\/80{border-color:rgba(46,48,53,.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(31 32 35/var(--tw-border-opacity,1))}.border-slate-800\/70{border-color:rgba(31,32,35,.7)}.border-slate-800\/80{border-color:rgba(31,32,35,.8)}.border-slate-900{--tw-border-opacity:1;border-color:rgb(20 20 22/var(--tw-border-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-500\/10{background-color:rgba(6,182,212,.1)}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-cyan-500\/20{background-color:rgba(6,182,212,.2)}.bg-cyan-950\/30{background-color:rgba(8,51,68,.3)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-950\/30{background-color:rgba(2,44,34,.3)}.bg-juno-400{--tw-bg-opacity:1;background-color:rgb(255 90 100/var(--tw-bg-opacity,1))}.bg-juno-500{--tw-bg-opacity:1;background-color:rgb(224 32 46/var(--tw-bg-opacity,1))}.bg-juno-500\/10{background-color:rgba(224,32,46,.1)}.bg-juno-500\/15{background-color:rgba(224,32,46,.15)}.bg-juno-500\/20{background-color:rgba(224,32,46,.2)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-950\/60{background-color:rgba(76,5,25,.6)}.bg-slate-200\/90{background-color:rgba(220,222,227,.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(31 32 35/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(20 20 22/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(20,20,22,.6)}.bg-slate-900\/70{background-color:rgba(20,20,22,.7)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(10 10 11/var(--tw-bg-opacity,1))}.bg-slate-950\/50{background-color:rgba(10,10,11,.5)}.bg-slate-950\/60{background-color:rgba(10,10,11,.6)}.bg-slate-950\/70{background-color:rgba(10,10,11,.7)}.bg-transparent{background-color:transparent}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-0\.5{padding-bottom:.125rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-5{padding-left:1.25rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-juno-300{--tw-text-opacity:1;color:rgb(255 144 150/var(--tw-text-opacity,1))}.text-juno-400{--tw-text-opacity:1;color:rgb(255 90 100/var(--tw-text-opacity,1))}.text-juno-400\/80{color:rgba(255,90,100,.8)}.text-juno-500{--tw-text-opacity:1;color:rgb(224 32 46/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(236 238 241/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(220 222 227/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(196 199 206/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(154 158 168/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(107 111 120/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(67 70 77/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(20 20 22/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(10 10 11/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-cyan-400{accent-color:#22d3ee}.accent-emerald-400{accent-color:#34d399}.accent-juno-500{accent-color:#e0202e}.accent-purple-400{accent-color:#c084fc}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_8px_\#10b981\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#10b981\]{--tw-shadow:0 0 8px #10b981;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-cyan-500\/15{--tw-shadow-color:rgba(6,182,212,.15);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/15{--tw-shadow-color:rgba(16,185,129,.15);--tw-shadow:var(--tw-shadow-colored)}.shadow-juno-500\/10{--tw-shadow-color:rgba(224,32,46,.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-juno-500\/20{--tw-shadow-color:rgba(224,32,46,.2);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-rose-500\/60:hover{border-color:rgba(244,63,94,.6)}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(107 111 120/var(--tw-border-opacity,1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(46 48 53/var(--tw-border-opacity,1))}.hover\:bg-cyan-400:hover{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.hover\:bg-cyan-500\/25:hover{background-color:rgba(6,182,212,.25)}.hover\:bg-cyan-500\/30:hover{background-color:rgba(6,182,212,.3)}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-juno-400:hover{--tw-bg-opacity:1;background-color:rgb(255 90 100/var(--tw-bg-opacity,1))}.hover\:bg-juno-500\/30:hover{background-color:rgba(224,32,46,.3)}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55/var(--tw-bg-opacity,1))}.hover\:bg-rose-950:hover{--tw-bg-opacity:1;background-color:rgb(76 5 25/var(--tw-bg-opacity,1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(46 48 53/var(--tw-bg-opacity,1))}.hover\:text-juno-400:hover{--tw-text-opacity:1;color:rgb(255 90 100/var(--tw-text-opacity,1))}.hover\:text-rose-400:hover{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-juno-500:focus{--tw-border-opacity:1;border-color:rgb(224 32 46/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-25:disabled{opacity:.25}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-6{grid-column:span 6/span 6}.sm\:block{display:block}.sm\:w-auto{width:auto}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:p-6{padding:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:block{display:block}.md\:flex{display:flex}.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:inline{display:inline}.lg\:w-96{width:24rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
+<style id="tw-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.col-span-12{grid-column:span 12/span 12}.col-span-2{grid-column:span 2/span 2}.col-span-4{grid-column:span 4/span 4}.m-auto{margin:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-2\/5{height:40%}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-3\/5{height:60%}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-0{min-height:0}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-\[18px\]{width:18px}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0}.min-w-\[140px\]{min-width:140px}.min-w-\[160px\]{min-width:160px}.min-w-\[340px\]{min-width:340px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/50{border-color:rgba(245,158,11,.5)}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249/var(--tw-border-opacity,1))}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-cyan-500\/40{border-color:rgba(6,182,212,.4)}.border-cyan-500\/60{border-color:rgba(6,182,212,.6)}.border-cyan-900{--tw-border-opacity:1;border-color:rgb(22 78 99/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-emerald-600\/50{border-color:rgba(5,150,105,.5)}.border-juno-300{--tw-border-opacity:1;border-color:rgb(255 144 150/var(--tw-border-opacity,1))}.border-juno-400{--tw-border-opacity:1;border-color:rgb(255 90 100/var(--tw-border-opacity,1))}.border-juno-500{--tw-border-opacity:1;border-color:rgb(224 32 46/var(--tw-border-opacity,1))}.border-juno-500\/30{border-color:rgba(224,32,46,.3)}.border-juno-500\/40{border-color:rgba(224,32,46,.4)}.border-juno-500\/80{border-color:rgba(224,32,46,.8)}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254/var(--tw-border-opacity,1))}.border-purple-500\/60{border-color:rgba(168,85,247,.6)}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-rose-500\/60{border-color:rgba(244,63,94,.6)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(67 70 77/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(46 48 53/var(--tw-border-opacity,1))}.border-slate-700\/80{border-color:rgba(46,48,53,.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(31 32 35/var(--tw-border-opacity,1))}.border-slate-800\/70{border-color:rgba(31,32,35,.7)}.border-slate-800\/80{border-color:rgba(31,32,35,.8)}.border-slate-900{--tw-border-opacity:1;border-color:rgb(20 20 22/var(--tw-border-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-950\/35{background-color:rgba(69,26,3,.35)}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-500\/10{background-color:rgba(6,182,212,.1)}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-cyan-500\/20{background-color:rgba(6,182,212,.2)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-cyan-950\/30{background-color:rgba(8,51,68,.3)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-950\/30{background-color:rgba(2,44,34,.3)}.bg-juno-400{--tw-bg-opacity:1;background-color:rgb(255 90 100/var(--tw-bg-opacity,1))}.bg-juno-500{--tw-bg-opacity:1;background-color:rgb(224 32 46/var(--tw-bg-opacity,1))}.bg-juno-500\/10{background-color:rgba(224,32,46,.1)}.bg-juno-500\/15{background-color:rgba(224,32,46,.15)}.bg-juno-500\/20{background-color:rgba(224,32,46,.2)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-purple-500\/10{background-color:rgba(168,85,247,.1)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/20{background-color:rgba(244,63,94,.2)}.bg-rose-950\/60{background-color:rgba(76,5,25,.6)}.bg-slate-200\/90{background-color:rgba(220,222,227,.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(31 32 35/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(20 20 22/var(--tw-bg-opacity,1))}.bg-slate-900\/60{background-color:rgba(20,20,22,.6)}.bg-slate-900\/70{background-color:rgba(20,20,22,.7)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(10 10 11/var(--tw-bg-opacity,1))}.bg-slate-950\/50{background-color:rgba(10,10,11,.5)}.bg-slate-950\/60{background-color:rgba(10,10,11,.6)}.bg-slate-950\/70{background-color:rgba(10,10,11,.7)}.bg-slate-950\/80{background-color:rgba(10,10,11,.8)}.bg-transparent{background-color:transparent}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-0\.5{padding-bottom:.125rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-5{padding-left:1.25rem}.pr-2{padding-right:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100\/80{color:hsla(48,96%,89%,.8)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-juno-300{--tw-text-opacity:1;color:rgb(255 144 150/var(--tw-text-opacity,1))}.text-juno-400{--tw-text-opacity:1;color:rgb(255 90 100/var(--tw-text-opacity,1))}.text-juno-400\/80{color:rgba(255,90,100,.8)}.text-juno-500{--tw-text-opacity:1;color:rgb(224 32 46/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(236 238 241/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(220 222 227/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(196 199 206/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(154 158 168/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(107 111 120/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(67 70 77/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(20 20 22/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(10 10 11/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-cyan-400{accent-color:#22d3ee}.accent-emerald-400{accent-color:#34d399}.accent-juno-500{accent-color:#e0202e}.accent-purple-400{accent-color:#c084fc}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_8px_\#10b981\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#10b981\]{--tw-shadow:0 0 8px #10b981;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-cyan-500\/15{--tw-shadow-color:rgba(6,182,212,.15);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/15{--tw-shadow-color:rgba(16,185,129,.15);--tw-shadow:var(--tw-shadow-colored)}.shadow-juno-500\/10{--tw-shadow-color:rgba(224,32,46,.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-juno-500\/20{--tw-shadow-color:rgba(224,32,46,.2);--tw-shadow:var(--tw-shadow-colored)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:border-rose-500\/50:hover{border-color:rgba(244,63,94,.5)}.hover\:border-rose-500\/60:hover{border-color:rgba(244,63,94,.6)}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(107 111 120/var(--tw-border-opacity,1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(46 48 53/var(--tw-border-opacity,1))}.hover\:bg-cyan-400:hover{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.hover\:bg-cyan-500\/25:hover{background-color:rgba(6,182,212,.25)}.hover\:bg-cyan-500\/30:hover{background-color:rgba(6,182,212,.3)}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-juno-400:hover{--tw-bg-opacity:1;background-color:rgb(255 90 100/var(--tw-bg-opacity,1))}.hover\:bg-juno-500\/30:hover{background-color:rgba(224,32,46,.3)}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55/var(--tw-bg-opacity,1))}.hover\:bg-rose-950:hover{--tw-bg-opacity:1;background-color:rgb(76 5 25/var(--tw-bg-opacity,1))}.hover\:bg-rose-950\/60:hover{background-color:rgba(76,5,25,.6)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(46 48 53/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(31 32 35/var(--tw-bg-opacity,1))}.hover\:text-juno-400:hover{--tw-text-opacity:1;color:rgb(255 90 100/var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-rose-400:hover{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-juno-500:focus{--tw-border-opacity:1;border-color:rgb(224 32 46/var(--tw-border-opacity,1))}.focus\:border-slate-500:focus{--tw-border-opacity:1;border-color:rgb(107 111 120/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-25:disabled{opacity:.25}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-6{grid-column:span 6/span 6}.sm\:block{display:block}.sm\:w-auto{width:auto}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:p-6{padding:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:block{display:block}.md\:flex{display:flex}.md\:h-full{height:100%}.md\:w-80{width:20rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:inline{display:inline}.lg\:w-96{width:24rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-slate-950 text-slate-100">
 
     <!-- BARRA DE TOPO GLOBAL (Status MIDI, Configurações e Navegação) -->
     <header class="jh">
-        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v20</span></div>
+        <div class="jh-brand"><span class="jh-led"></span><span class="jh-name">JUNO-STAGE</span><span class="jh-tag">LIVE</span><span class="jh-ver" title="Versão do app">v21</span></div>
         <nav class="jh-tabs">
             <button onclick="switchScreen('setlists')" id="tab-setlists" class="jh-tab on"><i>1</i>Setlists</button>
             <button onclick="switchScreen('editor')" id="tab-editor" class="jh-tab"><i>2</i>Editor</button>
@@ -259,8 +264,13 @@
             <div class="jh-cfg">
                 <button type="button" id="btn-header-settings" class="jh-gear" onclick="toggleHeaderMenu(event)" title="Configurações" aria-label="Configurações" aria-haspopup="menu" aria-expanded="false">
                     <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                    <span id="cloud-gear-dot" class="jh-dot hidden" aria-hidden="true"></span>
                 </button>
                 <div id="header-settings-menu" class="jh-menu hidden" role="menu">
+                    <button type="button" role="menuitem" class="jh-menu-item" onclick="closeHeaderMenu(); openCloudModal()">
+                        <svg class="jh-mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                        <span>Nuvem / Sync<small id="cloud-menu-sub" class="jh-mi-sub">Desconectado</small></span>
+                    </button>
                     <button type="button" role="menuitem" class="jh-menu-item" onclick="closeHeaderMenu(); openModal('usb-guide-modal')">
                         <svg class="jh-mi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
                         <span>Conexão<small class="jh-mi-sub">USB MIDI / Driver GENERIC</small></span>
@@ -975,6 +985,167 @@
         </div>
     </div>
 
+    <!-- ==========================================
+         MODAL 5: SINCRONIZAÇÃO EM NUVEM (FIREBASE FIRESTORE)
+         ========================================== -->
+    <div id="cloud-sync-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-slate-800 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 inline-flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    </span>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">Nuvem e Sincronização</h3>
+                        <p class="text-xs text-slate-400">PC e tablet sincronizados em tempo real via Firebase Firestore (offline-first no palco).</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('cloud-sync-modal')" aria-label="Fechar" class="w-9 h-9 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 inline-flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <!-- Cartão de Status -->
+                <div id="cloud-status-box" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">DESCONECTADO</span>
+                        <span id="cloud-device-label" class="mono text-[11px] text-slate-500">Aparelho: —</span>
+                    </div>
+                    <p id="cloud-status-text" class="text-xs text-slate-300">Configure o projeto Firebase abaixo e entre com seu e-mail e senha.</p>
+                    <p id="cloud-last-sync-text" class="mono text-[11px] text-slate-500">Última sincronização: nunca</p>
+                </div>
+
+                <!-- Banner de Conflito -->
+                <div id="cloud-conflict-box" class="hidden bg-amber-950/35 border border-amber-500/50 rounded-xl p-4 space-y-3">
+                    <div class="flex items-start gap-2.5">
+                        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-bold text-amber-300">Diferença detectada entre este aparelho e a nuvem</h4>
+                            <p class="text-xs text-amber-100/80 mt-0.5">Para proteger seus setlists, nada foi sobrescrito. Escolha qual versão deve prevalecer (um ponto de restauração local será salvo antes).</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Neste aparelho</span>
+                            <span id="cloud-conflict-local" class="text-slate-200 font-semibold">—</span>
+                        </div>
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1">Na nuvem</span>
+                            <span id="cloud-conflict-remote" class="text-slate-200 font-semibold">—</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="cloudResolveConflict('remote')" class="flex-1 min-w-[160px] bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Usar versão da nuvem</span>
+                        </button>
+                        <button type="button" onclick="cloudResolveConflict('local')" class="flex-1 min-w-[160px] bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Manter este aparelho</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Autenticação (E-mail e Senha) -->
+                <div id="cloud-auth-form" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Conta (E-mail e Senha)</h4>
+                        <span class="text-[11px] text-slate-500">Compatível com PC e WebView Android</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="cloud-email" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">E-mail</label>
+                            <input id="cloud-email" type="email" autocomplete="email" placeholder="voce@exemplo.com" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-slate-500">
+                        </div>
+                        <div>
+                            <label for="cloud-password" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Senha</label>
+                            <input id="cloud-password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-slate-500">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="cloudSignIn()" class="bg-juno-500 hover:bg-juno-400 text-white px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                            <span>Entrar</span>
+                        </button>
+                        <button type="button" onclick="cloudSignUp()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                            <span>Criar conta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conta Conectada -->
+                <div id="cloud-account-box" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Conectado como</span>
+                            <span id="cloud-user-email" class="text-sm font-bold text-white truncate block">—</span>
+                        </div>
+                        <button type="button" onclick="cloudSignOut()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <span>Sair</span>
+                        </button>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                        <input id="cloud-autosync-toggle" type="checkbox" onchange="setCloudAutoSync(this.checked)" class="accent-juno-500">
+                        <span>Sincronização automática em tempo real</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="cloudPushNow()" class="flex-1 min-w-[140px] bg-juno-500 hover:bg-juno-400 text-white px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Enviar agora</span>
+                        </button>
+                        <button type="button" onclick="cloudPullNow()" class="flex-1 min-w-[140px] bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Baixar agora</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configuração do Projeto Firebase -->
+                <details id="cloud-config-details" class="bg-slate-950 border border-slate-800 rounded-xl p-4" open>
+                    <summary class="cursor-pointer flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-300 select-none">
+                        <span>Configuração do projeto Firebase</span>
+                        <span id="cloud-config-summary" class="normal-case font-semibold mono text-[11px] text-slate-500">Não configurado</span>
+                    </summary>
+                    <div id="cloud-config-section" class="mt-3 space-y-2.5">
+                        <p class="text-[11px] text-slate-400">Cole aqui o JSON ou o bloco <code class="text-slate-200">const firebaseConfig = { ... };</code> gerado no Console Firebase.</p>
+                        <textarea id="cloud-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full mono bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[11px] text-slate-100 focus:outline-none focus:border-slate-500"></textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="saveFirebaseConfigFromUI()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 px-4 py-2 rounded-xl text-xs font-bold">
+                                Salvar configuração
+                            </button>
+                            <button type="button" onclick="clearFirebaseConfig()" class="bg-slate-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-400 hover:text-rose-300 px-4 py-2 rounded-xl text-xs font-bold">
+                                Limpar configuração
+                            </button>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Mini Guia -->
+                <details class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+                    <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-slate-400 select-none">
+                        Como configurar no Firebase gratuito (4 passos)
+                    </summary>
+                    <ol class="mt-3 space-y-2 text-xs text-slate-300 list-decimal list-inside">
+                        <li>Acesse <strong>console.firebase.google.com</strong> e crie um projeto gratuito (plano Spark).</li>
+                        <li>Em <strong>Authentication</strong>, ative o provedor <strong>E-mail/senha</strong>.</li>
+                        <li>Em <strong>Firestore Database</strong>, crie o banco no modo de produção e cole as regras do arquivo <code class="text-slate-100">firestore.rules</code> do repositório.</li>
+                        <li>Nas configurações do projeto, registre um app <strong>Web</strong>, copie o objeto <code class="text-slate-100">firebaseConfig</code> e cole acima no PC e no tablet.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="p-4 border-t border-slate-800 flex justify-end shrink-0">
+                <button type="button" onclick="closeModal('cloud-sync-modal')" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase-sync.js"></script>
     <script>
         /* ==========================================================================
            TABELA DE BANCOS OFICIAIS DO ROLAND JUNO-STAGE
@@ -4084,6 +4255,7 @@
             el.classList.remove('hidden');
             el.classList.add('flex');
             if (id === 'pedal-modal') updatePedalModalUI();
+            if (id === 'cloud-sync-modal' && typeof renderCloudModal === 'function') renderCloudModal();
         }
 
         function closeModal(id) {
@@ -4242,6 +4414,7 @@
             if (!confirm(`Restaurar o estado de ${histTime(snap.t)}?\nO estado atual será guardado antes, então dá para voltar.`)) return;
             snapshotNow('Antes de restaurar um ponto');
             try { localStorage.setItem(MAIN_KEY, snap.data); } catch (e) { showToast('Falha ao restaurar.'); return; }
+            if (typeof markCloudPendingAfterRestore === 'function') markCloudPendingAfterRestore();
             reloadApp();
         }
         function restoreSongFrom(id, slId, songId) {
@@ -4253,7 +4426,9 @@
             const dst = appData.setlists.find(s => s.id === slId) || getActiveSetlist();
             const i = dst.songs.findIndex(s => s.id === songId);
             if (i >= 0) dst.songs[i] = src; else dst.songs.push(src);
-            saveStorage(); reloadApp();
+            saveStorage();
+            if (typeof markCloudPendingAfterRestore === 'function') markCloudPendingAfterRestore();
+            reloadApp();
         }
         function downloadSnapshot(id) {
             const snap = histLoad().find(x => x.id === id); if (!snap) return;
@@ -4268,13 +4443,780 @@
             document.body.appendChild(a); a.click(); a.remove();
         }
 
-        // Inicialização ao abrir no navegador do tablet
+        /* ==========================================================================
+           SINCRONIZAÇÃO EM NUVEM (FIREBASE FIRESTORE + AUTH E-MAIL/SENHA, OFFLINE-FIRST)
+           ========================================================================== */
+        const CLOUD_CFG_KEY = 'juno_stage_firebase_cfg_v1';
+        const CLOUD_META_KEY = 'juno_stage_sync_meta_v1';
+        const CLOUD_SCHEMA_VERSION = 1;
+        const CLOUD_APP_VERSION = 'v21';
+        const CLOUD_PUSH_DEBOUNCE_MS = 1200;
+
+        let _applyingRemoteSync = false;
+        let _cloudPushTimer = null;
+        let _cloudAuthUnsub = null;
+        let _cloudDocUnsub = null;
+        let _cloudMetaCache = null;
+
+        const cloudSyncState = {
+            configured: false,
+            projectId: '',
+            user: null,
+            status: 'disconnected', // disconnected | unconfigured | connecting | synced | pending | offline | conflict | error
+            statusText: 'Configure o projeto Firebase abaixo e entre com seu e-mail e senha.',
+            lastError: '',
+            conflict: null,
+            reconciledUid: null,
+            reconciling: false,
+            pushing: false,
+        };
+
+        function getCloudDeviceLabel() {
+            return window.AndroidApp ? 'Android Tablet' : 'PC Web';
+        }
+
+        function isCloudOnline() {
+            if (typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean') {
+                return navigator.onLine;
+            }
+            return true;
+        }
+
+        function generateCloudDeviceId() {
+            const rnd = Math.random().toString(36).slice(2, 10);
+            return (window.AndroidApp ? 'tab-' : 'pc-') + Date.now().toString(36) + '-' + rnd;
+        }
+
+        function loadCloudMeta() {
+            if (_cloudMetaCache) return _cloudMetaCache;
+            let parsed = null;
+            try {
+                const raw = window.localStorage && window.localStorage.getItem(CLOUD_META_KEY);
+                if (raw) parsed = JSON.parse(raw);
+            } catch (e) {}
+            const hasSavedMain = (() => {
+                try { return !!(window.localStorage && window.localStorage.getItem(MAIN_KEY)); } catch (e) { return false; }
+            })();
+            _cloudMetaCache = {
+                deviceId: (parsed && typeof parsed.deviceId === 'string' && parsed.deviceId) ? parsed.deviceId : generateCloudDeviceId(),
+                localUpdatedAt: (parsed && Number.isFinite(parsed.localUpdatedAt)) ? parsed.localUpdatedAt : 0,
+                lastSyncedRemoteAt: (parsed && Number.isFinite(parsed.lastSyncedRemoteAt)) ? parsed.lastSyncedRemoteAt : 0,
+                lastSyncedJson: (parsed && typeof parsed.lastSyncedJson === 'string') ? parsed.lastSyncedJson : '',
+                pendingPush: !!(parsed && parsed.pendingPush),
+                autoSync: (parsed && parsed.autoSync !== undefined) ? !!parsed.autoSync : true,
+                hasLocalCustomData: (parsed && parsed.hasLocalCustomData !== undefined) ? !!parsed.hasLocalCustomData : hasSavedMain,
+            };
+            saveCloudMeta();
+            return _cloudMetaCache;
+        }
+
+        function saveCloudMeta() {
+            if (!_cloudMetaCache) return;
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(CLOUD_META_KEY, JSON.stringify(_cloudMetaCache));
+                }
+            } catch (e) {}
+        }
+
+        function markCloudPendingAfterRestore() {
+            const meta = loadCloudMeta();
+            meta.localUpdatedAt = Date.now();
+            meta.hasLocalCustomData = true;
+            meta.pendingPush = true;
+            saveCloudMeta();
+        }
+
+        function loadSavedFirebaseConfig() {
+            try {
+                const raw = window.localStorage && window.localStorage.getItem(CLOUD_CFG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.apiKey && parsed.projectId && parsed.appId) return parsed;
+                }
+            } catch (e) {}
+            const def = window.JunoFirebaseBridge && window.JunoFirebaseBridge.DEFAULT_CONFIG;
+            if (def && def.apiKey && def.projectId && def.appId) return def;
+            return null;
+        }
+
+        function parseFirebaseConfigInput(raw) {
+            const text = String(raw || '').trim();
+            if (!text) return { error: 'Cole a configuração do Firebase antes de salvar.' };
+
+            let obj = null;
+            // Tentativa 1: JSON puro
+            try {
+                const parsed = JSON.parse(text);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) obj = parsed;
+            } catch (e) {}
+
+            // Tentativa 2: snippet JS (ex.: const firebaseConfig = { apiKey: "...", ... };)
+            if (!obj) {
+                const start = text.indexOf('{');
+                const end = text.lastIndexOf('}');
+                if (start !== -1 && end > start) {
+                    const body = text.slice(start + 1, end);
+                    const extracted = {};
+                    const allowedKeys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+                    const re = /["']?([a-zA-Z0-9_]+)["']?\s*:\s*["']([^"']*)["']/g;
+                    let m;
+                    while ((m = re.exec(body)) !== null) {
+                        if (allowedKeys.includes(m[1])) extracted[m[1]] = m[2].trim();
+                    }
+                    if (Object.keys(extracted).length > 0) obj = extracted;
+                }
+            }
+
+            if (!obj) return { error: 'Não foi possível ler o objeto firebaseConfig. Cole o JSON ou o bloco const firebaseConfig = { ... };' };
+
+            const apiKey = String(obj.apiKey || '').trim();
+            const projectId = String(obj.projectId || '').trim();
+            const appId = String(obj.appId || '').trim();
+            if (!apiKey || !projectId || !appId) {
+                return { error: 'Configuração incompleta: os campos apiKey, projectId e appId são obrigatórios.' };
+            }
+
+            const config = {
+                apiKey,
+                authDomain: String(obj.authDomain || `${projectId}.firebaseapp.com`).trim(),
+                projectId,
+                appId,
+            };
+            if (obj.storageBucket) config.storageBucket = String(obj.storageBucket).trim();
+            if (obj.messagingSenderId) config.messagingSenderId = String(obj.messagingSenderId).trim();
+            return { config };
+        }
+
+        function countCloudStats(data) {
+            const setlists = (data && Array.isArray(data.setlists)) ? data.setlists : [];
+            let songs = 0;
+            setlists.forEach((s) => {
+                songs += (s && Array.isArray(s.songs)) ? s.songs.length : 0;
+            });
+            return { setlistCount: setlists.length, songCount: songs };
+        }
+
+        function summarizePayloadText(setlistCount, songCount, updatedAt, label) {
+            const parts = [`${setlistCount} setlist(s)`, `${songCount} música(s)`];
+            if (updatedAt) parts.push(histTime(updatedAt));
+            if (label) parts.push(label);
+            return parts.join(' · ');
+        }
+
+        function isDefaultDemoData(data) {
+            try {
+                const lists = data && Array.isArray(data.setlists) ? data.setlists : [];
+                if (lists.length !== 1) return false;
+                const sl = lists[0];
+                if (sl.id !== 'setlist-1' || sl.name !== 'Show Principal - Banda Ao Vivo') return false;
+                const songs = Array.isArray(sl.songs) ? sl.songs : [];
+                if (songs.length !== 2) return false;
+                return songs[0].id === 'song-1' && songs[1].id === 'song-2';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function serializeCloudPayload() {
+            return JSON.stringify({
+                setlists: appData.setlists || [],
+                settings: appData.settings || {},
+            });
+        }
+
+        function buildCloudRecord(updatedAtOverride) {
+            const meta = loadCloudMeta();
+            const payloadJson = serializeCloudPayload();
+            const stats = countCloudStats(appData);
+            const updatedAt = Math.max(1, parseInt(updatedAtOverride || meta.localUpdatedAt || Date.now(), 10));
+            return {
+                schemaVersion: CLOUD_SCHEMA_VERSION,
+                appVersion: CLOUD_APP_VERSION,
+                updatedAt,
+                deviceId: String(meta.deviceId).slice(0, 64),
+                deviceLabel: getCloudDeviceLabel().slice(0, 64),
+                setlistCount: stats.setlistCount,
+                songCount: stats.songCount,
+                payloadJson,
+            };
+        }
+
+        function translateCloudError(err) {
+            const code = (err && err.code) ? String(err.code) : '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                return 'E-mail ou senha inválidos.';
+            }
+            if (code === 'auth/invalid-email') return 'E-mail inválido.';
+            if (code === 'auth/email-already-in-use') return 'Este e-mail já está cadastrado. Use "Entrar".';
+            if (code === 'auth/weak-password') return 'A senha deve ter pelo menos 6 caracteres.';
+            if (code === 'auth/operation-not-allowed') return 'Ative o provedor E-mail/senha em Authentication no Firebase Console.';
+            if (code === 'auth/network-request-failed' || code === 'unavailable') return 'Sem conexão com a internet no momento.';
+            if (code === 'permission-denied') return 'Acesso negado pelo Firestore. Confira se as regras de firestore.rules foram aplicadas.';
+            if (code === 'auth/invalid-api-key') return 'Chave apiKey inválida na configuração do Firebase.';
+            if (code === 'auth/too-many-requests') return 'Muitas tentativas. Aguarde alguns instantes e tente novamente.';
+            return (err && err.message) ? String(err.message) : 'Falha na comunicação com o Firebase.';
+        }
+
+        function updateCloudHeaderIndicator() {
+            const dot = document.getElementById('cloud-gear-dot');
+            const sub = document.getElementById('cloud-menu-sub');
+            const statusLabels = {
+                unconfigured: { text: 'Não configurado', cls: 'hidden' },
+                disconnected: { text: 'Desconectado', cls: 'hidden' },
+                connecting: { text: 'Sincronizando...', cls: 'jh-dot sync' },
+                synced: { text: 'Sincronizado', cls: 'jh-dot ok' },
+                pending: { text: 'Alterações pendentes', cls: 'jh-dot warn' },
+                offline: { text: 'Offline · pendente', cls: 'jh-dot warn' },
+                conflict: { text: 'Conflito pendente', cls: 'jh-dot warn' },
+                error: { text: 'Erro de sync', cls: 'jh-dot err' },
+            };
+            const info = statusLabels[cloudSyncState.status] || statusLabels.disconnected;
+            if (sub) sub.textContent = info.text;
+            if (dot) dot.className = info.cls;
+        }
+
+        function renderCloudModal() {
+            const meta = loadCloudMeta();
+            const badge = document.getElementById('cloud-status-badge');
+            const txt = document.getElementById('cloud-status-text');
+            const lastEl = document.getElementById('cloud-last-sync-text');
+            const devEl = document.getElementById('cloud-device-label');
+            const authForm = document.getElementById('cloud-auth-form');
+            const acctBox = document.getElementById('cloud-account-box');
+            const emailEl = document.getElementById('cloud-user-email');
+            const autoToggle = document.getElementById('cloud-autosync-toggle');
+            const conflictBox = document.getElementById('cloud-conflict-box');
+            const cLocal = document.getElementById('cloud-conflict-local');
+            const cRemote = document.getElementById('cloud-conflict-remote');
+            const cfgSummary = document.getElementById('cloud-config-summary');
+            const cfgDetails = document.getElementById('cloud-config-details');
+
+            const badgeMap = {
+                unconfigured: ['NÃO CONFIGURADO', 'bg-slate-800 text-slate-300 border-slate-700'],
+                disconnected: ['DESCONECTADO', 'bg-slate-800 text-slate-300 border-slate-700'],
+                connecting: ['SINCRONIZANDO', 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'],
+                synced: ['SINCRONIZADO', 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'],
+                pending: ['PENDENTE', 'bg-amber-500/20 text-amber-300 border-amber-500/40'],
+                offline: ['OFFLINE', 'bg-amber-500/20 text-amber-300 border-amber-500/40'],
+                conflict: ['CONFLITO', 'bg-amber-500/20 text-amber-300 border-amber-500/50'],
+                error: ['ERRO', 'bg-rose-500/20 text-rose-300 border-rose-500/40'],
+            };
+            const [bLabel, bCls] = badgeMap[cloudSyncState.status] || badgeMap.disconnected;
+            if (badge) {
+                badge.textContent = bLabel;
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ' + bCls;
+            }
+            if (txt) txt.textContent = cloudSyncState.lastError || cloudSyncState.statusText;
+            if (lastEl) lastEl.textContent = 'Última sincronização: ' + (meta.lastSyncedRemoteAt ? histTime(meta.lastSyncedRemoteAt) : 'nunca');
+            if (devEl) devEl.textContent = `Aparelho: ${getCloudDeviceLabel()}`;
+
+            const signedIn = !!cloudSyncState.user;
+            if (authForm) authForm.classList.toggle('hidden', signedIn);
+            if (acctBox) acctBox.classList.toggle('hidden', !signedIn);
+            if (emailEl && signedIn) emailEl.textContent = cloudSyncState.user.email || cloudSyncState.user.uid;
+            if (autoToggle) autoToggle.checked = !!meta.autoSync;
+
+            if (conflictBox) {
+                const hasConflict = !!cloudSyncState.conflict;
+                conflictBox.classList.toggle('hidden', !hasConflict);
+                if (hasConflict) {
+                    if (cLocal) cLocal.textContent = cloudSyncState.conflict.localSummary;
+                    if (cRemote) cRemote.textContent = cloudSyncState.conflict.remoteSummary;
+                }
+            }
+
+            if (cfgSummary) {
+                cfgSummary.textContent = cloudSyncState.configured ? `Projeto: ${cloudSyncState.projectId}` : 'Não configurado';
+                cfgSummary.className = 'normal-case font-semibold mono text-[11px] ' + (cloudSyncState.configured ? 'text-emerald-400' : 'text-slate-500');
+            }
+            if (cfgDetails && cloudSyncState.configured && signedIn) {
+                cfgDetails.open = false;
+            }
+            updateCloudHeaderIndicator();
+        }
+
+        function setCloudStatus(status, text, errText) {
+            cloudSyncState.status = status;
+            if (text) cloudSyncState.statusText = text;
+            cloudSyncState.lastError = errText || '';
+            updateCloudHeaderIndicator();
+            const modal = document.getElementById('cloud-sync-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                renderCloudModal();
+            }
+        }
+
+        function reRenderCurrentVisibleScreen() {
+            const visible = ['setlists', 'editor', 'studio', 'live'].find((s) => {
+                const el = document.getElementById('screen-' + s);
+                return el && !el.classList.contains('hidden');
+            });
+            if (visible === 'setlists' && typeof renderSetlistsScreen === 'function') renderSetlistsScreen();
+            if (visible === 'editor' && typeof renderEditorScreen === 'function') renderEditorScreen();
+            if (visible === 'studio' && typeof renderStudioScreen === 'function') renderStudioScreen();
+            if (visible === 'live' && typeof renderLiveScreen === 'function') renderLiveScreen();
+        }
+
+        function applyRemoteState(remoteRecord, silentToast) {
+            if (!remoteRecord || typeof remoteRecord.payloadJson !== 'string') return false;
+            let parsed = null;
+            try { parsed = JSON.parse(remoteRecord.payloadJson); } catch (e) { return false; }
+            if (!parsed || !Array.isArray(parsed.setlists) || parsed.setlists.length === 0) return false;
+
+            const prevSetlistId = appData.activeSetlistId;
+            const prevSongId = appData.activeSongId;
+            const prevSceneIdx = appData.activeSceneIndex || 0;
+
+            snapshotNow('Antes de sincronizar da nuvem');
+
+            _applyingRemoteSync = true;
+            try {
+                appData.setlists = parsed.setlists;
+                if (parsed.settings && typeof parsed.settings === 'object') {
+                    appData.settings = parsed.settings;
+                }
+                ensurePedalKeys();
+
+                const keptSetlist = appData.setlists.find((s) => s.id === prevSetlistId) || appData.setlists[0];
+                appData.activeSetlistId = keptSetlist ? keptSetlist.id : null;
+                const keptSong = keptSetlist && (keptSetlist.songs || []).find((so) => so.id === prevSongId);
+                const nextSong = keptSong || (keptSetlist && keptSetlist.songs && keptSetlist.songs[0]) || null;
+                appData.activeSongId = nextSong ? nextSong.id : null;
+                const maxScene = nextSong && nextSong.scenes ? Math.max(0, nextSong.scenes.length - 1) : 0;
+                appData.activeSceneIndex = keptSong ? Math.min(prevSceneIdx, maxScene) : 0;
+
+                saveStorage();
+            } finally {
+                _applyingRemoteSync = false;
+            }
+
+            const meta = loadCloudMeta();
+            meta.lastSyncedRemoteAt = remoteRecord.updatedAt || Date.now();
+            meta.localUpdatedAt = remoteRecord.updatedAt || Date.now();
+            meta.lastSyncedJson = remoteRecord.payloadJson;
+            meta.pendingPush = false;
+            meta.hasLocalCustomData = true;
+            saveCloudMeta();
+
+            cloudSyncState.conflict = null;
+            reRenderCurrentVisibleScreen();
+            setCloudStatus('synced', `Sincronizado com ${remoteRecord.deviceLabel || 'outro aparelho'}.`);
+            if (!silentToast) {
+                showToast(`Nuvem: atualizado de ${remoteRecord.deviceLabel || 'outro aparelho'}.`);
+            }
+            return true;
+        }
+
+        function buildConflictState(remoteRecord) {
+            const meta = loadCloudMeta();
+            const localStats = countCloudStats(appData);
+            return {
+                remote: remoteRecord,
+                localSummary: summarizePayloadText(localStats.setlistCount, localStats.songCount, meta.localUpdatedAt || Date.now(), getCloudDeviceLabel()),
+                remoteSummary: summarizePayloadText(remoteRecord.setlistCount || 0, remoteRecord.songCount || 0, remoteRecord.updatedAt || 0, remoteRecord.deviceLabel || 'Nuvem'),
+            };
+        }
+
+        async function pushCloudState(force) {
+            const bridge = window.JunoFirebaseBridge;
+            const user = cloudSyncState.user;
+            if (!bridge || !bridge.isReady() || !user) return false;
+            if (cloudSyncState.conflict && !force) return false;
+            if (!isCloudOnline()) {
+                const meta = loadCloudMeta();
+                meta.pendingPush = true;
+                saveCloudMeta();
+                setCloudStatus('offline', 'Sem internet. Alterações salvas localmente e serão enviadas ao reconectar.');
+                return false;
+            }
+            if (cloudSyncState.pushing) return false;
+            cloudSyncState.pushing = true;
+            const record = buildCloudRecord(force ? Date.now() : undefined);
+            setCloudStatus('connecting', 'Enviando setlists para a nuvem...');
+            try {
+                await bridge.setState(user.uid, record);
+                const meta = loadCloudMeta();
+                meta.localUpdatedAt = record.updatedAt;
+                meta.lastSyncedRemoteAt = record.updatedAt;
+                meta.lastSyncedJson = record.payloadJson;
+                meta.pendingPush = false;
+                meta.hasLocalCustomData = true;
+                saveCloudMeta();
+                cloudSyncState.conflict = null;
+                setCloudStatus('synced', 'Setlists sincronizados na nuvem.');
+                return true;
+            } catch (err) {
+                const meta = loadCloudMeta();
+                meta.pendingPush = true;
+                saveCloudMeta();
+                setCloudStatus(isCloudOnline() ? 'error' : 'offline', 'Falha ao enviar para a nuvem.', translateCloudError(err));
+                return false;
+            } finally {
+                cloudSyncState.pushing = false;
+            }
+        }
+
+        function scheduleCloudPush() {
+            clearTimeout(_cloudPushTimer);
+            const meta = loadCloudMeta();
+            if (!meta.autoSync || !cloudSyncState.user || cloudSyncState.conflict || !cloudSyncState.reconciledUid) return;
+            if (!isCloudOnline()) {
+                setCloudStatus('offline', 'Sem internet. Alterações pendentes para envio.');
+                return;
+            }
+            setCloudStatus('pending', 'Aguardando para enviar alterações...');
+            _cloudPushTimer = setTimeout(() => {
+                pushCloudState(false);
+            }, CLOUD_PUSH_DEBOUNCE_MS);
+        }
+
+        function handleIncomingRemoteSnapshot(remoteRecord) {
+            if (!cloudSyncState.reconciledUid || cloudSyncState.reconciling) return;
+            const meta = loadCloudMeta();
+            if (!remoteRecord) return;
+            if (remoteRecord.deviceId && remoteRecord.deviceId === meta.deviceId) return;
+            if (remoteRecord.payloadJson && remoteRecord.payloadJson === meta.lastSyncedJson) return;
+
+            const currentJson = serializeCloudPayload();
+            if (remoteRecord.payloadJson === currentJson) {
+                meta.lastSyncedRemoteAt = remoteRecord.updatedAt || Date.now();
+                meta.lastSyncedJson = remoteRecord.payloadJson;
+                meta.pendingPush = false;
+                saveCloudMeta();
+                setCloudStatus('synced', 'Setlists sincronizados na nuvem.');
+                return;
+            }
+
+            if (meta.pendingPush && (remoteRecord.updatedAt || 0) > (meta.lastSyncedRemoteAt || 0)) {
+                cloudSyncState.conflict = buildConflictState(remoteRecord);
+                setCloudStatus('conflict', 'Existem alterações diferentes neste aparelho e na nuvem.');
+                showToast('Nuvem: conflito detectado. Abra Configurações > Nuvem / Sync.');
+                return;
+            }
+
+            if ((remoteRecord.updatedAt || 0) >= (meta.localUpdatedAt || 0)) {
+                applyRemoteState(remoteRecord, false);
+            }
+        }
+
+        function stopCloudDocListener() {
+            if (typeof _cloudDocUnsub === 'function') {
+                try { _cloudDocUnsub(); } catch (e) {}
+            }
+            _cloudDocUnsub = null;
+        }
+
+        function startCloudDocListener(uid) {
+            stopCloudDocListener();
+            const bridge = window.JunoFirebaseBridge;
+            if (!bridge || !bridge.isReady()) return;
+            _cloudDocUnsub = bridge.subscribeState(
+                uid,
+                (remoteRecord) => handleIncomingRemoteSnapshot(remoteRecord),
+                (err) => {
+                    setCloudStatus(isCloudOnline() ? 'error' : 'offline', 'Conexão em tempo real interrompida.', translateCloudError(err));
+                }
+            );
+        }
+
+        async function reconcileOnSignIn(uid) {
+            const bridge = window.JunoFirebaseBridge;
+            if (!bridge || !bridge.isReady()) return;
+            cloudSyncState.reconciling = true;
+            cloudSyncState.conflict = null;
+            setCloudStatus('connecting', 'Comparando dados locais com a nuvem...');
+            try {
+                const remote = await bridge.getState(uid);
+                const meta = loadCloudMeta();
+                const currentJson = serializeCloudPayload();
+
+                if (!remote) {
+                    cloudSyncState.reconciledUid = uid;
+                    await pushCloudState(true);
+                    startCloudDocListener(uid);
+                    return;
+                }
+
+                if (remote.payloadJson === currentJson) {
+                    meta.lastSyncedRemoteAt = remote.updatedAt || Date.now();
+                    meta.lastSyncedJson = remote.payloadJson;
+                    meta.pendingPush = false;
+                    saveCloudMeta();
+                    cloudSyncState.reconciledUid = uid;
+                    setCloudStatus('synced', 'Setlists sincronizados na nuvem.');
+                    startCloudDocListener(uid);
+                    return;
+                }
+
+                const localIsDemo = isDefaultDemoData(appData) && !meta.hasLocalCustomData;
+                if (localIsDemo || (!meta.hasLocalCustomData && !meta.pendingPush && (remote.updatedAt || 0) >= (meta.localUpdatedAt || 0))) {
+                    cloudSyncState.reconciledUid = uid;
+                    applyRemoteState(remote, true);
+                    showToast('Nuvem: setlists carregados da sua conta.');
+                    startCloudDocListener(uid);
+                    return;
+                }
+
+                if (meta.pendingPush && (remote.updatedAt || 0) <= (meta.lastSyncedRemoteAt || 0)) {
+                    cloudSyncState.reconciledUid = uid;
+                    await pushCloudState(true);
+                    startCloudDocListener(uid);
+                    return;
+                }
+
+                cloudSyncState.reconciledUid = uid;
+                cloudSyncState.conflict = buildConflictState(remote);
+                setCloudStatus('conflict', 'Existem alterações diferentes neste aparelho e na nuvem.');
+                startCloudDocListener(uid);
+            } catch (err) {
+                setCloudStatus(isCloudOnline() ? 'error' : 'offline', 'Não foi possível verificar a nuvem.', translateCloudError(err));
+            } finally {
+                cloudSyncState.reconciling = false;
+            }
+        }
+
+        async function initCloudSync() {
+            const bridge = window.JunoFirebaseBridge;
+            if (!bridge) {
+                cloudSyncState.configured = false;
+                setCloudStatus('unconfigured', 'Módulo Firebase indisponível neste ambiente offline.');
+                return;
+            }
+            const cfg = loadSavedFirebaseConfig();
+            if (!cfg) {
+                cloudSyncState.configured = false;
+                cloudSyncState.projectId = '';
+                setCloudStatus('unconfigured', 'Configure o projeto Firebase abaixo e entre com seu e-mail e senha.');
+                return;
+            }
+            cloudSyncState.configured = true;
+            cloudSyncState.projectId = cfg.projectId || '';
+            try {
+                await bridge.init(cfg);
+                if (typeof _cloudAuthUnsub === 'function') {
+                    try { _cloudAuthUnsub(); } catch (e) {}
+                }
+                _cloudAuthUnsub = bridge.onAuthChange((user) => {
+                    cloudSyncState.user = user || null;
+                    if (!user) {
+                        clearTimeout(_cloudPushTimer);
+                        stopCloudDocListener();
+                        cloudSyncState.reconciledUid = null;
+                        cloudSyncState.conflict = null;
+                        setCloudStatus('disconnected', 'Entre com seu e-mail e senha para sincronizar.');
+                        return;
+                    }
+                    if (!isCloudOnline()) {
+                        setCloudStatus('offline', 'Offline. Conecte-se ao Wi-Fi para sincronizar.');
+                        return;
+                    }
+                    if (cloudSyncState.reconciledUid !== user.uid) {
+                        reconcileOnSignIn(user.uid);
+                    }
+                });
+            } catch (err) {
+                setCloudStatus('error', 'Falha ao inicializar Firebase.', translateCloudError(err));
+            }
+        }
+
+        function openCloudModal() {
+            const input = document.getElementById('cloud-config-input');
+            const cfg = loadSavedFirebaseConfig();
+            if (input && !input.value && cfg) {
+                input.value = JSON.stringify(cfg, null, 2);
+            }
+            renderCloudModal();
+            openModal('cloud-sync-modal');
+        }
+
+        async function saveFirebaseConfigFromUI() {
+            const input = document.getElementById('cloud-config-input');
+            const res = parseFirebaseConfigInput(input ? input.value : '');
+            if (res.error) {
+                showToast(res.error);
+                setCloudStatus('error', res.error, res.error);
+                return;
+            }
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(res.config));
+                }
+            } catch (e) {}
+            cloudSyncState.reconciledUid = null;
+            await initCloudSync();
+            showToast(`Firebase configurado (${res.config.projectId}).`);
+            renderCloudModal();
+        }
+
+        async function clearFirebaseConfig() {
+            clearTimeout(_cloudPushTimer);
+            stopCloudDocListener();
+            if (typeof _cloudAuthUnsub === 'function') {
+                try { _cloudAuthUnsub(); } catch (e) {}
+                _cloudAuthUnsub = null;
+            }
+            try {
+                if (window.localStorage) window.localStorage.removeItem(CLOUD_CFG_KEY);
+            } catch (e) {}
+            if (window.JunoFirebaseBridge && typeof window.JunoFirebaseBridge.reset === 'function') {
+                await window.JunoFirebaseBridge.reset();
+            }
+            cloudSyncState.configured = false;
+            cloudSyncState.projectId = '';
+            cloudSyncState.user = null;
+            cloudSyncState.reconciledUid = null;
+            cloudSyncState.conflict = null;
+            const input = document.getElementById('cloud-config-input');
+            if (input) input.value = '';
+            setCloudStatus('unconfigured', 'Configuração Firebase removida.');
+            showToast('Configuração Firebase limpa.');
+        }
+
+        async function cloudSignIn() {
+            const bridge = window.JunoFirebaseBridge;
+            if (!cloudSyncState.configured || !bridge || !bridge.isReady()) {
+                showToast('Salve a configuração do projeto Firebase antes de entrar.');
+                return;
+            }
+            const email = (document.getElementById('cloud-email')?.value || '').trim();
+            const password = document.getElementById('cloud-password')?.value || '';
+            if (!email || !password) { showToast('Informe e-mail e senha.'); return; }
+            setCloudStatus('connecting', 'Entrando na conta...');
+            try {
+                await bridge.signIn(email, password);
+                const pwEl = document.getElementById('cloud-password');
+                if (pwEl) pwEl.value = '';
+                showToast('Conta conectada com sucesso.');
+            } catch (err) {
+                setCloudStatus('error', 'Não foi possível entrar.', translateCloudError(err));
+                showToast(translateCloudError(err));
+            }
+        }
+
+        async function cloudSignUp() {
+            const bridge = window.JunoFirebaseBridge;
+            if (!cloudSyncState.configured || !bridge || !bridge.isReady()) {
+                showToast('Salve a configuração do projeto Firebase antes de criar conta.');
+                return;
+            }
+            const email = (document.getElementById('cloud-email')?.value || '').trim();
+            const password = document.getElementById('cloud-password')?.value || '';
+            if (!email || password.length < 6) { showToast('Informe um e-mail válido e senha com ao menos 6 caracteres.'); return; }
+            setCloudStatus('connecting', 'Criando conta...');
+            try {
+                await bridge.signUp(email, password);
+                const pwEl = document.getElementById('cloud-password');
+                if (pwEl) pwEl.value = '';
+                showToast('Conta criada e conectada.');
+            } catch (err) {
+                setCloudStatus('error', 'Não foi possível criar a conta.', translateCloudError(err));
+                showToast(translateCloudError(err));
+            }
+        }
+
+        async function cloudSignOut() {
+            const bridge = window.JunoFirebaseBridge;
+            clearTimeout(_cloudPushTimer);
+            stopCloudDocListener();
+            cloudSyncState.reconciledUid = null;
+            cloudSyncState.conflict = null;
+            if (bridge && typeof bridge.signOut === 'function') {
+                try { await bridge.signOut(); } catch (e) {}
+            }
+            cloudSyncState.user = null;
+            setCloudStatus('disconnected', 'Desconectado. Seus dados continuam salvos localmente.');
+            showToast('Desconectado da nuvem.');
+        }
+
+        function setCloudAutoSync(enabled) {
+            const meta = loadCloudMeta();
+            meta.autoSync = !!enabled;
+            saveCloudMeta();
+            if (meta.autoSync && meta.pendingPush && cloudSyncState.user && isCloudOnline() && !cloudSyncState.conflict) {
+                scheduleCloudPush();
+            }
+        }
+
+        async function cloudPushNow() {
+            if (!cloudSyncState.user) { showToast('Entre na sua conta primeiro.'); return; }
+            const ok = await pushCloudState(true);
+            if (ok) showToast('Setlists enviados para a nuvem.');
+        }
+
+        async function cloudPullNow() {
+            const bridge = window.JunoFirebaseBridge;
+            if (!bridge || !cloudSyncState.user) { showToast('Entre na sua conta primeiro.'); return; }
+            if (!isCloudOnline()) { showToast('Sem conexão com a internet.'); return; }
+            setCloudStatus('connecting', 'Buscando versão da nuvem...');
+            try {
+                const remote = await bridge.getState(cloudSyncState.user.uid);
+                if (!remote) {
+                    setCloudStatus('synced', 'Nenhum backup encontrado na nuvem ainda.');
+                    showToast('Nenhum dado na nuvem ainda. Use "Enviar agora".');
+                    return;
+                }
+                const applied = applyRemoteState(remote, true);
+                if (applied) showToast('Versão da nuvem aplicada.');
+            } catch (err) {
+                setCloudStatus('error', 'Falha ao baixar da nuvem.', translateCloudError(err));
+                showToast(translateCloudError(err));
+            }
+        }
+
+        async function cloudResolveConflict(choice) {
+            const conflict = cloudSyncState.conflict;
+            if (!conflict) return;
+            if (choice === 'remote') {
+                applyRemoteState(conflict.remote, true);
+                showToast('Versão da nuvem aplicada (cópia local salva no Histórico).');
+            } else {
+                cloudSyncState.conflict = null;
+                const ok = await pushCloudState(true);
+                if (ok) showToast('Versão deste aparelho enviada para a nuvem.');
+            }
+            renderCloudModal();
+        }
+
+        // Hook de persistência local -> agenda sync em nuvem quando houver mudança real
+        const _saveBeforeCloud = saveStorage;
+        saveStorage = function () {
+            _saveBeforeCloud();
+            if (_applyingRemoteSync) return;
+            const meta = loadCloudMeta();
+            meta.localUpdatedAt = Date.now();
+            meta.hasLocalCustomData = true;
+            meta.pendingPush = true;
+            saveCloudMeta();
+            scheduleCloudPush();
+        };
+
+        window.addEventListener('online', () => {
+            if (!cloudSyncState.user) return;
+            const meta = loadCloudMeta();
+            if (!cloudSyncState.reconciledUid) {
+                reconcileOnSignIn(cloudSyncState.user.uid);
+            } else if (meta.pendingPush && meta.autoSync && !cloudSyncState.conflict) {
+                pushCloudState(false);
+            } else {
+                setCloudStatus(cloudSyncState.conflict ? 'conflict' : 'synced', cloudSyncState.conflict ? 'Existem alterações diferentes neste aparelho e na nuvem.' : 'Conexão restabelecida.');
+            }
+        });
+
+        window.addEventListener('offline', () => {
+            if (!cloudSyncState.user) return;
+            const meta = loadCloudMeta();
+            setCloudStatus('offline', meta.pendingPush ? 'Offline · alterações salvas localmente para enviar depois.' : 'Offline · operando com os dados locais.');
+        });
+
+        // Inicialização ao abrir no navegador ou tablet
         window.addEventListener('DOMContentLoaded', () => {
             loadStorage();
             snapshotNow('Abertura do app');
             renderSetlistsScreen();
             initWebMIDI();
             requestWakeLock();
+            initCloudSync();
         });
     </script>
 

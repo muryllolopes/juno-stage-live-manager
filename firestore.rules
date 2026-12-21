@@ -1,0 +1,144 @@
+rules_version = '2';
+
+// ===============================================================
+// Juno-Stage Live Manager — Cloud Firestore Security Rules
+// Edition: Standard / Native Firestore
+// ===============================================================
+//
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following single-document data model:
+//
+// Collection path: users/{uid}/junoLive/{docId}
+// Allowed document ID: 'state' ONLY (no parent users/{uid} document required)
+// Access pattern:
+//   - Owner-only get, create, update, delete on users/{uid}/junoLive/state
+//   - list queries are explicitly disallowed (app uses direct doc refs only)
+//   - Ownership is enforced strictly via the {uid} path segment; no 'uid'
+//     field is stored inside the document.
+//   - All other collections, documents, and subcollections are denied by default.
+//
+// Required fields (exact schema — no extra or missing fields allowed):
+//   - schemaVersion: int    (required, 1 <= value <= 100)
+//   - appVersion:    string (required, 1 <= length <= 24)
+//   - updatedAt:     int    (required, value > 0) — client epoch timestamp
+//   - deviceId:      string (required, 1 <= length <= 64)
+//   - deviceLabel:   string (required, 1 <= length <= 64)
+//   - setlistCount:  int    (required, 0 <= value <= 500)
+//   - songCount:     int    (required, 0 <= value <= 5000)
+//   - payloadJson:   string (required, 2 <= length <= 800000)
+//
+// Hardening notes:
+//   - `updatedAt` currently validates `is int && > 0` to match the client app's
+//     numeric timestamp format. Consider migrating to Firestore `timestamp`
+//     (with `request.time`) or bounding `updatedAt` against
+//     `request.time.toMillis()` in a future hardening pass.
+//   - `payloadJson.size()` checks character count (not UTF-8 byte count);
+//     Firestore's 1 MiB document limit remains enforced server-side.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated with Firebase Auth.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated caller owns the path scoped by userId.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Ensure the incoming document contains ONLY the allowed keys.
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure the incoming document contains ALL required keys.
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that a field is a string within inclusive length bounds.
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string
+        && data[field].size() >= minLen
+        && data[field].size() <= maxLen;
+    }
+
+    // Validate that a value is an integer within inclusive numeric bounds.
+    function isIntInRange(value, minVal, maxVal) {
+      return value is int
+        && value >= minVal
+        && value <= maxVal;
+    }
+
+    // ===============================================================
+    // Domain Validators (MUST be called on both create and update)
+    // ===============================================================
+
+    // Validate the exact 8-field schema and constraints for junoLive/state.
+    function isValidLiveState(data) {
+      let allowedFields = [
+        'schemaVersion',
+        'appVersion',
+        'updatedAt',
+        'deviceId',
+        'deviceLabel',
+        'setlistCount',
+        'songCount',
+        'payloadJson'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields)
+        && hasRequiredFields(allowedFields)
+        && isIntInRange(data.schemaVersion, 1, 100)
+        && validStringLength(data, 'appVersion', 1, 24)
+        && data.updatedAt is int
+        && data.updatedAt > 0
+        && validStringLength(data, 'deviceId', 1, 64)
+        && validStringLength(data, 'deviceLabel', 1, 64)
+        && isIntInRange(data.setlistCount, 0, 500)
+        && isIntInRange(data.songCount, 0, 5000)
+        && validStringLength(data, 'payloadJson', 2, 800000);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Single per-user state document: users/{uid}/junoLive/state
+    match /users/{uid}/junoLive/{docId} {
+      // Allow direct reads (getDoc / onSnapshot) only by the authenticated owner on 'state'.
+      allow get: if isOwner(uid) && docId == 'state';
+
+      // Disallow collection listing — the app never lists documents.
+      allow list: if false;
+
+      // Enforce ownership, exact document ID, and full schema validation on create.
+      allow create: if isOwner(uid)
+        && docId == 'state'
+        && isValidLiveState(request.resource.data);
+
+      // Enforce ownership, exact document ID, and full schema validation on update.
+      allow update: if isOwner(uid)
+        && docId == 'state'
+        && isValidLiveState(request.resource.data);
+
+      // Allow the authenticated owner to delete their own 'state' document.
+      allow delete: if isOwner(uid) && docId == 'state';
+    }
+
+    // Default deny: block access to all other paths and subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

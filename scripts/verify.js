@@ -10,9 +10,10 @@ const distHtmlPath = path.join(distDir, 'index.html');
 const swPath = path.join(distDir, 'sw.js');
 const zipPath = path.join(rootDir, 'juno-stage-pwa.zip');
 
-const EXPECTED_VERSION = 'v20';
-const EXPECTED_SW_CACHE = 'juno-stage-v20';
+const EXPECTED_VERSION = 'v21';
+const EXPECTED_SW_CACHE = 'juno-stage-v21';
 const EXPECTED_ZIP_FILES = [
+  'firebase-sync.js',
   'icon-192.png',
   'icon-512.png',
   'index.html',
@@ -97,6 +98,8 @@ function createFakeDom(legacyLocalData) {
   }
 
   makeEl('screen-live', { classes: [] });
+  makeEl('screen-setlists', { classes: ['hidden'] });
+  makeEl('setlists-grid');
   makeEl('pedal-modal', { classes: ['hidden'] });
   makeEl('key-display-prevScene');
   makeEl('key-display-nextScene');
@@ -123,6 +126,25 @@ function createFakeDom(legacyLocalData) {
   makeEl('android-ble-midi-box', { classes: ['hidden'] });
   makeEl('btn-header-settings', { tagName: 'BUTTON' });
   makeEl('header-settings-menu', { classes: ['hidden'] });
+  makeEl('cloud-gear-dot', { classes: ['jh-dot', 'hidden'] });
+  makeEl('cloud-menu-sub');
+  makeEl('cloud-sync-modal', { classes: ['hidden'] });
+  makeEl('cloud-status-badge');
+  makeEl('cloud-status-text');
+  makeEl('cloud-last-sync-text');
+  makeEl('cloud-device-label');
+  makeEl('cloud-auth-form');
+  makeEl('cloud-account-box', { classes: ['hidden'] });
+  makeEl('cloud-user-email');
+  makeEl('cloud-autosync-toggle');
+  makeEl('cloud-conflict-box', { classes: ['hidden'] });
+  makeEl('cloud-conflict-local');
+  makeEl('cloud-conflict-remote');
+  makeEl('cloud-config-summary');
+  makeEl('cloud-config-details');
+  makeEl('cloud-config-input');
+  makeEl('cloud-email');
+  makeEl('cloud-password');
   makeEl('bench-log');
 
   let openModalCount = 0;
@@ -201,10 +223,11 @@ function testBuildArtifacts() {
   assert(html.includes(`<span class="jh-ver" title="Versão do app">${EXPECTED_VERSION}</span>`), `Cabecalho nao exibe ${EXPECTED_VERSION}`);
   assert(sw.includes(`const V = '${EXPECTED_SW_CACHE}';`), `sw.js nao usa cache ${EXPECTED_SW_CACHE}`);
 
-  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in', 'btn-header-settings', 'header-settings-menu']) {
+  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in', 'btn-header-settings', 'header-settings-menu', 'cloud-sync-modal', 'cloud-gear-dot', 'cloud-menu-sub']) {
     assert(html.includes(`id="${id}"`), `Elemento #${id} ausente no HTML`);
   }
   assert(html.includes('onclick="showLastMidiMon()"'), 'Botao #live-midi-mon sem acao showLastMidiMon()');
+  assert(html.includes('<script src="firebase-sync.js"></script>'), 'index.html deve carregar firebase-sync.js');
   assert(!html.includes('scale(1.35)'), 'pulse-bpm nao deve usar scale(1.35) no LED estilo Korg');
   assert(html.includes('<span>Ao Vivo</span>') && html.includes('SETLIST_ICONS.midi'), 'Rodape do card deve conter 4 icones e Ao Vivo');
 
@@ -212,14 +235,28 @@ function testBuildArtifacts() {
   assert(headerMatch, 'Cabecalho .jh nao encontrado');
   const headerHtml = headerMatch[0];
   assert(!headerHtml.includes('toggleFullScreen('), 'Botao de tela cheia deve ser removido do cabecalho');
-  for (const emoji of ['🕘', '🔌', '🦶', '⛶']) {
+  for (const emoji of ['🕘', '🔌', '🦶', '⛶', '☁', '🔄', '⚠']) {
     assert(!headerHtml.includes(emoji), `Cabecalho nao deve conter emoji ${emoji}`);
   }
-  for (const item of ["openModal('usb-guide-modal')", "openModal('pedal-modal')", 'openHistory()']) {
+  for (const item of ['openCloudModal()', "openModal('usb-guide-modal')", "openModal('pedal-modal')", 'openHistory()']) {
     assert(headerHtml.includes(item), `Menu de configuracoes do cabecalho deve conter ${item}`);
+  }
+  const cloudModalMatch = html.match(/<div id="cloud-sync-modal"[\s\S]*?<script src="firebase-sync.js">/);
+  assert(cloudModalMatch, 'Modal #cloud-sync-modal ausente');
+  for (const emoji of ['☁', '🔄', '⚠', '✅', '❌', '🔐', '📥', '📤']) {
+    assert(!cloudModalMatch[0].includes(emoji), `Modal de nuvem nao deve conter emoji ${emoji}`);
   }
   const liveMatch = html.match(/<section id="screen-live"[\s\S]*?<\/section>/);
   assert(liveMatch && !liveMatch[0].includes('🎚') && !liveMatch[0].includes('⏹'), 'Tela Ao Vivo nao deve usar emojis de mixer/panico');
+
+  assert(sw.includes("'./firebase-sync.js'"), 'sw.js deve incluir ./firebase-sync.js no cache offline');
+
+  const firebaseBundlePath = path.join(distDir, 'firebase-sync.js');
+  assert(fs.existsSync(firebaseBundlePath), 'juno-stage-pwa/firebase-sync.js ausente');
+  const firebaseBundle = fs.readFileSync(firebaseBundlePath, 'utf8');
+  assert(firebaseBundle.length > 10000, 'Bundle firebase-sync.js parece vazio/incompleto');
+  assert(firebaseBundle.length < 1024 * 1024, `Bundle firebase-sync.js excedeu 1 MB (${firebaseBundle.length} bytes)`);
+  new Function(firebaseBundle);
 
   const scriptMatches = html.match(/<script>([\s\S]*?)<\/script>/g);
   assert(scriptMatches && scriptMatches.length === 1, 'Esperado exatamente 1 bloco <script> inline');
@@ -240,12 +277,45 @@ function testBuildArtifacts() {
   // Paridade e arquivos do projeto Android
   const androidMain = path.join(rootDir, 'android', 'app', 'src', 'main');
   const androidHtmlPath = path.join(androidMain, 'assets', 'www', 'index.html');
+  const androidFirebasePath = path.join(androidMain, 'assets', 'www', 'firebase-sync.js');
   assert(fs.existsSync(androidHtmlPath), 'android/app/src/main/assets/www/index.html ausente');
+  assert(fs.existsSync(androidFirebasePath), 'android/app/src/main/assets/www/firebase-sync.js ausente');
   assert.strictEqual(
     fs.readFileSync(androidHtmlPath, 'utf8'),
     html,
     'HTML em android/assets/www/index.html difere de juno-stage-pwa/index.html'
   );
+  assert.strictEqual(
+    Buffer.compare(fs.readFileSync(androidFirebasePath), fs.readFileSync(firebaseBundlePath)),
+    0,
+    'firebase-sync.js no Android difere de juno-stage-pwa/firebase-sync.js'
+  );
+
+  const manifestXml = fs.readFileSync(path.join(androidMain, 'AndroidManifest.xml'), 'utf8');
+  assert(manifestXml.includes('android.permission.INTERNET'), 'AndroidManifest deve declarar INTERNET');
+  assert(manifestXml.includes('android.permission.ACCESS_NETWORK_STATE'), 'AndroidManifest deve declarar ACCESS_NETWORK_STATE');
+
+  const gradleText = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
+  assert(gradleText.includes('versionCode = 21'), 'build.gradle.kts deve usar versionCode = 21');
+  assert(gradleText.includes('versionName = "1.21.0"'), 'build.gradle.kts deve usar versionName = "1.21.0"');
+
+  const buildWf = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'build-android.yml'), 'utf8');
+  assert(buildWf.includes('juno-stage-live-v21.apk'), 'build-android.yml deve gerar juno-stage-live-v21.apk');
+
+  const pagesWfPath = path.join(rootDir, '.github', 'workflows', 'deploy-pages.yml');
+  assert(fs.existsSync(pagesWfPath), '.github/workflows/deploy-pages.yml ausente');
+  const pagesWf = fs.readFileSync(pagesWfPath, 'utf8');
+  assert(pagesWf.includes('path: juno-stage-pwa'), 'deploy-pages.yml deve publicar juno-stage-pwa');
+
+  const rulesPath = path.join(rootDir, 'firestore.rules');
+  assert(fs.existsSync(rulesPath), 'firestore.rules ausente');
+  const rulesText = fs.readFileSync(rulesPath, 'utf8');
+  assert(
+    rulesText.includes('isAuthenticated() && request.auth.uid == userId') && rulesText.includes('isOwner(uid)'),
+    'firestore.rules deve restringir acesso ao dono autenticado'
+  );
+  assert(rulesText.includes('payloadJson'), 'firestore.rules deve validar payloadJson');
+
   for (const rel of [
     'android/settings.gradle.kts',
     'android/build.gradle.kts',
@@ -258,8 +328,12 @@ function testBuildArtifacts() {
     'android/app/src/main/res/mipmap-xhdpi/ic_launcher.png',
     'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
     '.github/workflows/build-android.yml',
+    '.github/workflows/deploy-pages.yml',
+    'firebase.json',
+    'firestore.rules',
+    'src/firebase-sync.js',
   ]) {
-    assert(fs.existsSync(path.join(rootDir, rel)), `Arquivo Android obrigatorio ausente: ${rel}`);
+    assert(fs.existsSync(path.join(rootDir, rel)), `Arquivo obrigatorio ausente: ${rel}`);
   }
 
   return scriptCode;
@@ -486,11 +560,153 @@ async function testAndroidBridge(scriptCode) {
   assert.strictEqual(bleOpened, 1, 'openAndroidBleMidi deve chamar AndroidApp.openBleMidi');
 }
 
+async function testCloudSync(scriptCode) {
+  let remoteDoc = null;
+  let setStateCalls = [];
+  let authCb = null;
+  let snapshotCb = null;
+  let bridgeReady = false;
+  let reloads = 0;
+
+  const env = createFakeDom();
+  env.elements.get('screen-live').classList.add('hidden');
+  env.elements.get('screen-setlists').classList.remove('hidden');
+  env.context.location.reload = () => { reloads++; };
+  env.context.navigator.onLine = true;
+  env.context.window.localStorage.setItem('juno_stage_firebase_cfg_v1', JSON.stringify({
+    apiKey: 'AIzaTestKey',
+    authDomain: 'juno-test.firebaseapp.com',
+    projectId: 'juno-test',
+    appId: '1:123:web:abc',
+  }));
+
+  const fakeBridge = {
+    DEFAULT_CONFIG: null,
+    init: async () => { bridgeReady = true; },
+    isReady: () => bridgeReady,
+    getCurrentUser: () => ({ uid: 'uid-1', email: 'musico@teste.com' }),
+    onAuthChange: (cb) => { authCb = cb; return () => {}; },
+    signIn: async () => ({ uid: 'uid-1', email: 'musico@teste.com' }),
+    signUp: async () => ({ uid: 'uid-1', email: 'musico@teste.com' }),
+    signOut: async () => {},
+    getState: async () => remoteDoc,
+    setState: async (uid, rec) => {
+      assert.strictEqual(uid, 'uid-1');
+      setStateCalls.push(rec);
+      remoteDoc = rec;
+    },
+    subscribeState: (uid, onData) => {
+      snapshotCb = onData;
+      return () => {};
+    },
+    reset: async () => { bridgeReady = false; },
+  };
+  env.context.window.JunoFirebaseBridge = fakeBridge;
+
+  const ctx = vm.createContext(env.context);
+  ctx.globalThis = ctx;
+  ctx.window.document = env.context.document;
+  ctx.navigator = env.context.navigator;
+  vm.runInContext(scriptCode, ctx);
+
+  // 1. parseFirebaseConfigInput: JSON puro, snippet JS e erro em config incompleta
+  const pJson = ctx.parseFirebaseConfigInput('{"apiKey":"K1","projectId":"P1","appId":"A1"}');
+  assert(pJson.config && pJson.config.authDomain === 'P1.firebaseapp.com', 'parseFirebaseConfigInput deve derivar authDomain');
+  const pJs = ctx.parseFirebaseConfigInput(`const firebaseConfig = {
+    apiKey: "K2",
+    authDomain: "custom.firebaseapp.com",
+    projectId: "P2",
+    appId: "A2"
+  };`);
+  assert(pJs.config && pJs.config.projectId === 'P2' && pJs.config.authDomain === 'custom.firebaseapp.com', 'parseFirebaseConfigInput deve aceitar snippet JS');
+  const pBad = ctx.parseFirebaseConfigInput('{"apiKey":"ONLY_KEY"}');
+  assert(pBad.error && !pBad.config, 'parseFirebaseConfigInput deve rejeitar config incompleta');
+
+  // 2. Edicao local offline marca pendingPush = true e envia apos login/online
+  ctx.loadStorage();
+  ctx.saveStorage();
+  assert.strictEqual(ctx.loadCloudMeta().pendingPush, true, 'saveStorage local deve marcar pendingPush=true');
+  assert.strictEqual(ctx.loadCloudMeta().hasLocalCustomData, true, 'saveStorage local deve marcar hasLocalCustomData=true');
+
+  await ctx.initCloudSync();
+  assert(typeof authCb === 'function', 'initCloudSync deve registrar onAuthChange');
+  authCb({ uid: 'uid-1', email: 'musico@teste.com' });
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+  assert.strictEqual(setStateCalls.length, 1, 'Primeiro login sem doc remoto deve enviar estado local');
+  assert.strictEqual(ctx.loadCloudMeta().pendingPush, false, 'Apos push bem-sucedido pendingPush deve zerar');
+
+  // 3. Snapshot remoto cria historico local, aplica dados, preserva selecao ativa e nao faz eco-push
+  const currentActive = vm.runInContext('appData.activeSetlistId', ctx);
+  const currentSong = vm.runInContext('appData.activeSongId', ctx);
+  const remoteSetlists = JSON.parse(JSON.stringify(vm.runInContext('appData.setlists', ctx)));
+  remoteSetlists[0].name = 'Show Atualizado pelo PC';
+  env.advanceTime(5000);
+  const remoteUpdateRec = {
+    schemaVersion: 1,
+    appVersion: 'v21',
+    updatedAt: env.context.Date.now(),
+    deviceId: 'other-pc-device',
+    deviceLabel: 'PC Web',
+    setlistCount: remoteSetlists.length,
+    songCount: 2,
+    payloadJson: JSON.stringify({ setlists: remoteSetlists, settings: vm.runInContext('appData.settings', ctx) }),
+  };
+  snapshotCb(remoteUpdateRec);
+  assert.strictEqual(vm.runInContext('appData.setlists[0].name', ctx), 'Show Atualizado pelo PC', 'Snapshot remoto deve atualizar setlists locais');
+  assert.strictEqual(vm.runInContext('appData.activeSetlistId', ctx), currentActive, 'Sync remoto deve preservar activeSetlistId existente');
+  assert.strictEqual(vm.runInContext('appData.activeSongId', ctx), currentSong, 'Sync remoto deve preservar activeSongId existente');
+  assert.strictEqual(setStateCalls.length, 1, 'Aplicacao remota nao deve disparar eco-push');
+  assert(ctx.histLoad().some(h => h.reason === 'Antes de sincronizar da nuvem'), 'Sync remoto deve salvar ponto de restauracao local');
+
+  // 4. Conflito quando local tem pendingPush e remoto tambem avancou
+  env.advanceTime(5000);
+  vm.runInContext("appData.setlists[0].name = 'Edicao Offline Tablet'", ctx);
+  ctx.saveStorage();
+  assert.strictEqual(ctx.loadCloudMeta().pendingPush, true);
+  env.advanceTime(5000);
+  const remoteConflictRec = {
+    schemaVersion: 1,
+    appVersion: 'v21',
+    updatedAt: env.context.Date.now(),
+    deviceId: 'other-pc-device',
+    deviceLabel: 'PC Web',
+    setlistCount: 1,
+    songCount: 2,
+    payloadJson: JSON.stringify({ setlists: [{ ...remoteSetlists[0], name: 'Edicao Conflitante PC' }], settings: vm.runInContext('appData.settings', ctx) }),
+  };
+  snapshotCb(remoteConflictRec);
+  assert.strictEqual(vm.runInContext('cloudSyncState.status', ctx), 'conflict', 'Divergencia offline deve abrir estado conflict');
+  assert.strictEqual(vm.runInContext('appData.setlists[0].name', ctx), 'Edicao Offline Tablet', 'Conflito nao deve sobrescrever dados locais');
+
+  await ctx.cloudResolveConflict('remote');
+  assert.strictEqual(vm.runInContext('appData.setlists[0].name', ctx), 'Edicao Conflitante PC', 'Resolver com remote deve aplicar versao da nuvem');
+
+  // Simula novo conflito e resolve com local
+  env.advanceTime(5000);
+  vm.runInContext("appData.setlists[0].name = 'Preferencia Local'", ctx);
+  ctx.saveStorage();
+  env.advanceTime(5000);
+  snapshotCb({ ...remoteConflictRec, updatedAt: env.context.Date.now(), payloadJson: JSON.stringify({ setlists: [{ ...remoteSetlists[0], name: 'Outro Remoto' }], settings: vm.runInContext('appData.settings', ctx) }) });
+  assert.strictEqual(vm.runInContext('cloudSyncState.status', ctx), 'conflict');
+  await ctx.cloudResolveConflict('local');
+  assert.strictEqual(vm.runInContext('cloudSyncState.status', ctx), 'synced', 'Resolver com local deve sincronizar versao local');
+  assert(setStateCalls.length === 2, 'Resolver conflito com local deve chamar setState');
+  assert(setStateCalls[1].payloadJson.includes('Preferencia Local'), 'setState deve enviar versao local escolhida');
+
+  // 5. restoreSnapshot marca pendingPush=true antes do reload
+  const snapId = ctx.histLoad()[0].id;
+  ctx.restoreSnapshot(snapId);
+  assert.strictEqual(reloads, 1, 'restoreSnapshot deve chamar reloadApp');
+  assert.strictEqual(ctx.loadCloudMeta().pendingPush, true, 'restoreSnapshot deve marcar pendingPush=true antes do reload');
+}
+
 async function main() {
   const scriptCode = testBuildArtifacts();
   testPedalBehavior(scriptCode);
   await testAndroidBridge(scriptCode);
-  console.log('verify OK: build v20, zip (5 arquivos), menu da engrenagem, icones flat e ponte Android validados.');
+  await testCloudSync(scriptCode);
+  console.log('verify OK: build v21, firebase-sync.js, zip (6 arquivos), rules, workflows, ponte Android e Cloud Sync validados.');
 }
 
 main().catch((err) => {

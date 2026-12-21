@@ -3,7 +3,7 @@
  "short_name": "Juno Live",
  "start_url": "./index.html",
  "scope": "./",
- "display": "fullscreen",
+ "display": "standalone",
  "orientation": "landscape",
  "background_color": "#0a0a0b",
  "theme_color": "#0a0a0b",

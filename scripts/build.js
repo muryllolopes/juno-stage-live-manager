@@ -5,14 +5,17 @@ const { execFileSync } = require('child_process');
 
 const rootDir = path.resolve(__dirname, '..');
 const srcHtmlPath = path.join(rootDir, 'src', 'index.html');
+const srcFirebasePath = path.join(rootDir, 'src', 'firebase-sync.js');
 const inputCssPath = path.join(rootDir, 'src', 'input.css');
 const configPath = path.join(rootDir, 'tailwind.config.js');
 const distDir = path.join(rootDir, 'juno-stage-pwa');
 const distHtmlPath = path.join(distDir, 'index.html');
+const distFirebasePath = path.join(distDir, 'firebase-sync.js');
 const zipPath = path.join(rootDir, 'juno-stage-pwa.zip');
 
 const MARKER = '<!-- TW_BUILD -->';
 const PWA_FILES = [
+  'firebase-sync.js',
   'icon-192.png',
   'icon-512.png',
   'index.html',
@@ -143,7 +146,20 @@ function main() {
   const finalHtml = `${parts[0]}<style id="tw-build">${css}</style>${parts[1]}`;
   fs.writeFileSync(distHtmlPath, finalHtml, 'utf8');
 
-  // Sincroniza HTML e icones para o projeto Android (assets/www e mipmap)
+  const esbuild = require('esbuild');
+  esbuild.buildSync({
+    entryPoints: [srcFirebasePath],
+    outfile: distFirebasePath,
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    platform: 'browser',
+    target: ['es2020'],
+    logLevel: 'silent',
+  });
+  const firebaseSize = fs.statSync(distFirebasePath).size;
+
+  // Sincroniza HTML, Firebase bundle e icones para o projeto Android (assets/www e mipmap)
   const androidMainDir = path.join(rootDir, 'android', 'app', 'src', 'main');
   if (fs.existsSync(androidMainDir)) {
     const androidWwwDir = path.join(androidMainDir, 'assets', 'www');
@@ -153,6 +169,7 @@ function main() {
     fs.mkdirSync(xhdpiDir, { recursive: true });
     fs.mkdirSync(xxxhdpiDir, { recursive: true });
     fs.writeFileSync(path.join(androidWwwDir, 'index.html'), finalHtml, 'utf8');
+    fs.copyFileSync(distFirebasePath, path.join(androidWwwDir, 'firebase-sync.js'));
     fs.copyFileSync(path.join(distDir, 'icon-192.png'), path.join(xhdpiDir, 'ic_launcher.png'));
     fs.copyFileSync(path.join(distDir, 'icon-512.png'), path.join(xxxhdpiDir, 'ic_launcher.png'));
   }
@@ -173,7 +190,7 @@ function main() {
   const zipBuf = buildZip(entries);
   fs.writeFileSync(zipPath, zipBuf);
 
-  console.log(`Build concluido: index.html=${Buffer.byteLength(finalHtml, 'utf8')} bytes (tw-build=${Buffer.byteLength(css, 'utf8')} bytes), zip=${zipBuf.length} bytes`);
+  console.log(`Build concluido: index.html=${Buffer.byteLength(finalHtml, 'utf8')} bytes (tw-build=${Buffer.byteLength(css, 'utf8')} bytes), firebase-sync.js=${firebaseSize} bytes, zip=${zipBuf.length} bytes`);
 }
 
 main();
