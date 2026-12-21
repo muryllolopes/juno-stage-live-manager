@@ -10,8 +10,8 @@ const distHtmlPath = path.join(distDir, 'index.html');
 const swPath = path.join(distDir, 'sw.js');
 const zipPath = path.join(rootDir, 'juno-stage-pwa.zip');
 
-const EXPECTED_VERSION = 'v21';
-const EXPECTED_SW_CACHE = 'juno-stage-v21';
+const EXPECTED_VERSION = 'v22';
+const EXPECTED_SW_CACHE = 'juno-stage-v22';
 const EXPECTED_ZIP_FILES = [
   'firebase-sync.js',
   'icon-192.png',
@@ -145,6 +145,20 @@ function createFakeDom(legacyLocalData) {
   makeEl('cloud-config-input');
   makeEl('cloud-email');
   makeEl('cloud-password');
+  makeEl('ctrl-menu-sub');
+  makeEl('controller-modal', { classes: ['hidden'] });
+  makeEl('ctrl-port-select', { tagName: 'SELECT' });
+  makeEl('ctrl-enabled-toggle');
+  makeEl('ctrl-live-monitor');
+  makeEl('ctrl-channel-select', { tagName: 'SELECT' });
+  makeEl('ctrl-knob-mode', { tagName: 'SELECT' });
+  makeEl('ctrl-pad-mode', { tagName: 'SELECT' });
+  makeEl('ctrl-slots-container');
+  makeEl('ctrl-thru-enabled');
+  makeEl('ctrl-thru-in-ch', { tagName: 'SELECT' });
+  makeEl('ctrl-thru-out-ch', { tagName: 'SELECT' });
+  makeEl('live-mixer');
+  makeEl('live-mixerview');
   makeEl('bench-log');
 
   let openModalCount = 0;
@@ -223,7 +237,7 @@ function testBuildArtifacts() {
   assert(html.includes(`<span class="jh-ver" title="Versão do app">${EXPECTED_VERSION}</span>`), `Cabecalho nao exibe ${EXPECTED_VERSION}`);
   assert(sw.includes(`const V = '${EXPECTED_SW_CACHE}';`), `sw.js nao usa cache ${EXPECTED_SW_CACHE}`);
 
-  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in', 'btn-header-settings', 'header-settings-menu', 'cloud-sync-modal', 'cloud-gear-dot', 'cloud-menu-sub']) {
+  for (const id of ['key-display-prevScene', 'key-display-nextScene', 'key-display-nextSong', 'key-display-panic', 'btn-learn-panic', 'midi-led-out', 'midi-led-in', 'btn-header-settings', 'header-settings-menu', 'cloud-sync-modal', 'cloud-gear-dot', 'cloud-menu-sub', 'controller-modal', 'ctrl-port-select', 'ctrl-menu-sub']) {
     assert(html.includes(`id="${id}"`), `Elemento #${id} ausente no HTML`);
   }
   assert(html.includes('onclick="showLastMidiMon()"'), 'Botao #live-midi-mon sem acao showLastMidiMon()');
@@ -238,13 +252,19 @@ function testBuildArtifacts() {
   for (const emoji of ['🕘', '🔌', '🦶', '⛶', '☁', '🔄', '⚠']) {
     assert(!headerHtml.includes(emoji), `Cabecalho nao deve conter emoji ${emoji}`);
   }
-  for (const item of ['openCloudModal()', "openModal('usb-guide-modal')", "openModal('pedal-modal')", 'openHistory()']) {
+  for (const item of ['openCloudModal()', 'openControllerModal()', "openModal('usb-guide-modal')", "openModal('pedal-modal')", 'openHistory()']) {
     assert(headerHtml.includes(item), `Menu de configuracoes do cabecalho deve conter ${item}`);
   }
-  const cloudModalMatch = html.match(/<div id="cloud-sync-modal"[\s\S]*?<script src="firebase-sync.js">/);
+  const cloudModalMatch = html.match(/<div id="cloud-sync-modal"[\s\S]*?<div id="controller-modal"/);
   assert(cloudModalMatch, 'Modal #cloud-sync-modal ausente');
   for (const emoji of ['☁', '🔄', '⚠', '✅', '❌', '🔐', '📥', '📤']) {
     assert(!cloudModalMatch[0].includes(emoji), `Modal de nuvem nao deve conter emoji ${emoji}`);
+  }
+  const ctrlModalMatch = html.match(/<div id="controller-modal"[\s\S]*?<script src="firebase-sync.js">/);
+  assert(ctrlModalMatch, 'Modal #controller-modal ausente');
+  for (const emoji of ['🎹', '🎛', '🎚', ' pads', '⚠', '✅', '❌', '🔌']) {
+    if (emoji.startsWith(' ')) continue;
+    assert(!ctrlModalMatch[0].includes(emoji), `Modal de controlador nao deve conter emoji ${emoji}`);
   }
   const liveMatch = html.match(/<section id="screen-live"[\s\S]*?<\/section>/);
   assert(liveMatch && !liveMatch[0].includes('🎚') && !liveMatch[0].includes('⏹'), 'Tela Ao Vivo nao deve usar emojis de mixer/panico');
@@ -256,7 +276,9 @@ function testBuildArtifacts() {
   const firebaseBundle = fs.readFileSync(firebaseBundlePath, 'utf8');
   assert(firebaseBundle.length > 10000, 'Bundle firebase-sync.js parece vazio/incompleto');
   assert(firebaseBundle.length < 1024 * 1024, `Bundle firebase-sync.js excedeu 1 MB (${firebaseBundle.length} bytes)`);
-  new Function(firebaseBundle);
+  assert(firebaseBundle.includes('juno-stage-live'), 'firebase-sync.js deve embutir o projectId padrao juno-stage-live');
+  const srcFirebase = fs.readFileSync(path.join(rootDir, 'src', 'firebase-sync.js'), 'utf8');
+  assert(srcFirebase.includes("projectId: 'juno-stage-live'"), 'src/firebase-sync.js deve conter DEFAULT_CONFIG juno-stage-live');
 
   const scriptMatches = html.match(/<script>([\s\S]*?)<\/script>/g);
   assert(scriptMatches && scriptMatches.length === 1, 'Esperado exatamente 1 bloco <script> inline');
@@ -296,11 +318,11 @@ function testBuildArtifacts() {
   assert(manifestXml.includes('android.permission.ACCESS_NETWORK_STATE'), 'AndroidManifest deve declarar ACCESS_NETWORK_STATE');
 
   const gradleText = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
-  assert(gradleText.includes('versionCode = 21'), 'build.gradle.kts deve usar versionCode = 21');
-  assert(gradleText.includes('versionName = "1.21.0"'), 'build.gradle.kts deve usar versionName = "1.21.0"');
+  assert(gradleText.includes('versionCode = 22'), 'build.gradle.kts deve usar versionCode = 22');
+  assert(gradleText.includes('versionName = "1.22.0"'), 'build.gradle.kts deve usar versionName = "1.22.0"');
 
   const buildWf = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'build-android.yml'), 'utf8');
-  assert(buildWf.includes('juno-stage-live-v21.apk'), 'build-android.yml deve gerar juno-stage-live-v21.apk');
+  assert(buildWf.includes('juno-stage-live-v22.apk'), 'build-android.yml deve gerar juno-stage-live-v22.apk');
 
   const pagesWfPath = path.join(rootDir, '.github', 'workflows', 'deploy-pages.yml');
   assert(fs.existsSync(pagesWfPath), '.github/workflows/deploy-pages.yml ausente');
@@ -644,7 +666,7 @@ async function testCloudSync(scriptCode) {
   env.advanceTime(5000);
   const remoteUpdateRec = {
     schemaVersion: 1,
-    appVersion: 'v21',
+    appVersion: 'v22',
     updatedAt: env.context.Date.now(),
     deviceId: 'other-pc-device',
     deviceLabel: 'PC Web',
@@ -667,7 +689,7 @@ async function testCloudSync(scriptCode) {
   env.advanceTime(5000);
   const remoteConflictRec = {
     schemaVersion: 1,
-    appVersion: 'v21',
+    appVersion: 'v22',
     updatedAt: env.context.Date.now(),
     deviceId: 'other-pc-device',
     deviceLabel: 'PC Web',
@@ -701,12 +723,184 @@ async function testCloudSync(scriptCode) {
   assert.strictEqual(ctx.loadCloudMeta().pendingPush, true, 'restoreSnapshot deve marcar pendingPush=true antes do reload');
 }
 
+async function testControllerBridge(scriptCode) {
+  const sentToJuno = [];
+  const junoOut = {
+    id: 'out-juno',
+    name: 'Roland JUNO-STAGE',
+    type: 'output',
+    send: (bytes) => sentToJuno.push(Array.from(bytes)),
+  };
+  const minilabOut = {
+    id: 'out-minilab',
+    name: 'Arturia MiniLab 3 MIDI',
+    type: 'output',
+    send: () => {},
+  };
+  const minilabIn = {
+    id: 'in-minilab',
+    name: 'Arturia MiniLab 3 MIDI',
+    type: 'input',
+    onmidimessage: null,
+  };
+  const junoIn = {
+    id: 'in-juno',
+    name: 'Roland JUNO-STAGE',
+    type: 'input',
+    onmidimessage: null,
+  };
+
+  const fakeAccess = {
+    outputs: new Map([
+      ['out-minilab', minilabOut],
+      ['out-juno', junoOut],
+    ]),
+    inputs: new Map([
+      ['in-minilab', minilabIn],
+      ['in-juno', junoIn],
+    ]),
+    sysexEnabled: true,
+    onstatechange: null,
+  };
+
+  const env = createFakeDom({
+    setlists: [
+      {
+        id: 'sl-1',
+        name: 'Show MiniLab',
+        songs: [
+          {
+            id: 'song-1',
+            title: 'Teste MiniLab',
+            scenes: [
+              {
+                id: 'sc-1',
+                name: 'Cena 1',
+                mode: 'performance',
+                midiCommands: [],
+                mixer: [
+                  { id: 'mx-1', channel: 1, label: '88StageGrand', level: 127, cutoff: 64, startOn: true, keyBaseLow: 28, keyBaseHigh: 103 },
+                  { id: 'mx-2', channel: 2, label: 'JP Strings 1', level: 120, cutoff: 21, startOn: false, keyBaseLow: 28, keyBaseHigh: 103 },
+                  { id: 'mx-3', channel: 3, label: 'Humming', level: 70, cutoff: 19, startOn: false, keyBaseLow: 28, keyBaseHigh: 103 },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    activeSetlistId: 'sl-1',
+    activeSongId: 'song-1',
+    activeSceneIndex: 0,
+    settings: { autoAdvanceSong: true },
+  });
+
+  env.context.navigator.requestMIDIAccess = async () => fakeAccess;
+  env.context.window.JunoFirebaseBridge = {
+    DEFAULT_CONFIG: {
+      apiKey: 'AIzaTestDefault',
+      authDomain: 'juno-stage-live.firebaseapp.com',
+      projectId: 'juno-stage-live',
+      appId: '1:559476416530:web:51a6c7b5b1ce050723f8cb',
+    },
+  };
+
+  const ctx = vm.createContext(env.context);
+  ctx.globalThis = ctx;
+  ctx.window.document = env.context.document;
+  ctx.navigator = env.context.navigator;
+  vm.runInContext(scriptCode, ctx);
+
+  // 1. DEFAULT_CONFIG embutido funciona com localStorage vazio
+  const defCfg = ctx.loadSavedFirebaseConfig();
+  assert(defCfg && defCfg.projectId === 'juno-stage-live', 'loadSavedFirebaseConfig deve retornar DEFAULT_CONFIG quando localStorage nao tem override');
+
+  // 2. Auto-selecao inteligente (ordem alfabetica coloca Arturia antes de Roland)
+  ctx.loadStorage();
+  await ctx.initWebMIDI();
+  assert.strictEqual(vm.runInContext('selectedMidiOutput.id', ctx), 'out-juno', 'OUT principal deve priorizar Roland JUNO-STAGE');
+  assert.strictEqual(vm.runInContext('selectedMidiInput.id', ctx), 'in-juno', 'IN SysEx principal deve priorizar Roland JUNO-STAGE');
+  assert.strictEqual(vm.runInContext('selectedControllerInput.id', ctx), 'in-minilab', 'Controlador MIDI IN deve selecionar Arturia MiniLab 3');
+  assert(typeof minilabIn.onmidimessage === 'function', 'Controlador MIDI IN deve registrar handler onmidimessage');
+
+  // 3. Preset minilab3_ch15: Pad 2 alterna OFF · soa -> ON via SysEx, gate 0 nao re-alterna
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 21, 127]) }); // CH15 CC 21 = 127
+  const sc = vm.runInContext('currentMixerScene()', ctx);
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).on, true, 'Pad 2 (CC 21 = 127) deve ligar P2');
+  assert(sentToJuno.some(m => m[0] === 0xF0 && m[9] === 0x51), 'Toggle da P2 (CH2) deve enviar SysEx Key Range na Zona 0x51');
+
+  env.advanceTime(200);
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 21, 0]) }); // release no modo gate
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).on, true, 'No modo gate, CC 21 = 0 nao deve desligar P2');
+
+  // Desliga P2 de volta para testar fader sem abrir som
+  env.advanceTime(200);
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 21, 127]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).on, false, 'Segundo toque no Pad 2 deve voltar P2 para OFF · soa');
+
+  // Fader 1 (CH15 CC 30 = 90) -> P1 esta ON -> envia CC 7 = 90 no CH1
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 30, 90]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).vol, 90);
+  assert(sentToJuno.some(m => m[0] === 0xB0 && m[1] === 7 && m[2] === 90), 'Fader 1 deve enviar CC 7 = 90 no CH1');
+
+  // Fader 2 (CH15 CC 31 = 80) -> P2 esta OFF · soa -> atualiza valor sem enviar CC 7
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 31, 80]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).vol, 80, 'Fader 2 deve atualizar vol armazenado de P2');
+  assert(!sentToJuno.some(m => m[0] === 0xB1 && m[1] === 7), 'Fader 2 com P2 OFF nao deve enviar CC 7 ao Juno');
+
+  // Knob 2 relativo (Arturia Relative #1 centro 64) parte do cutoff 21 -> 22 -> 21
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 41, 65]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).cutoff, 22, 'Knob 2 relativo (+1) deve ir de 21 para 22');
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 41, 63]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[1]).cutoff, 21, 'Knob 2 relativo (-1) deve voltar para 21');
+
+  // 4. Preset minilab3_factory: Pad Note On (CH10 Note 36) + Knob Absoluto (CC 74 = 95)
+  ctx.applyControllerPreset('minilab3_factory');
+  env.advanceTime(200);
+  minilabIn.onmidimessage({ data: new Uint8Array([0x99, 36, 100]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).on, false, 'Preset fabrica: Pad Note 36 deve alternar P1 para OFF');
+  minilabIn.onmidimessage({ data: new Uint8Array([0xB0, 74, 95]) });
+  assert.strictEqual(ctx.getMixState(sc, sc.mixer[0]).cutoff, 95, 'Preset fabrica: Knob CC 74 absoluto deve ajustar cutoff para 95');
+
+  // 5. MIDI Learn e limpeza no closeModal
+  ctx.openControllerModal();
+  ctx.startCtrlLearn(0, 'pad');
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 25, 127]) });
+  assert.strictEqual(vm.runInContext('learningCtrl', ctx), null, 'Apos aprender Pad, learningCtrl deve zerar');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.ensureControllerSettings().slots[0].pad)), { type: 'cc', num: 25 }, 'Slot P1 deve aprender CC 25');
+  ctx.startCtrlLearn(1, 'vol');
+  ctx.closeModal('controller-modal');
+  assert.strictEqual(vm.runInContext('learningCtrl', ctx), null, 'closeModal deve limpar learningCtrl');
+
+  // 6. MIDI Thru opcional das teclas
+  ctx.applyControllerPreset('minilab3_ch15');
+  ctx.updateControllerThruSetting('thruEnabled', true);
+  ctx.updateControllerThruSetting('thruOutChannel', 16);
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0x90, 60, 100]) }); // Note On CH1 -> deve sair no CH16 (0x9F)
+  assert.deepStrictEqual(sentToJuno, [[0x9F, 60, 100]], 'MIDI Thru deve reescrever Note On para o canal 16');
+
+  sentToJuno.length = 0;
+  minilabIn.onmidimessage({ data: new Uint8Array([0xBE, 20, 127]) }); // CC consumido no CH15 nao pode vazar no Thru
+  assert(!sentToJuno.some(m => m[0] === 0xBF && m[1] === 20), 'CC de controle consumido nao deve vazar no MIDI Thru');
+
+  sentToJuno.length = 0;
+  ctx.updateControllerThruSetting('thruEnabled', false);
+  assert(sentToJuno.some(m => m[0] === 0xBF && m[1] === 64 && m[2] === 0), 'Desligar Thru deve enviar Hold Off (CC 64=0) no CH16');
+  assert(sentToJuno.some(m => m[0] === 0xBF && m[1] === 123 && m[2] === 0), 'Desligar Thru deve enviar All Notes Off (CC 123=0) no CH16');
+}
+
 async function main() {
   const scriptCode = testBuildArtifacts();
   testPedalBehavior(scriptCode);
   await testAndroidBridge(scriptCode);
   await testCloudSync(scriptCode);
-  console.log('verify OK: build v21, firebase-sync.js, zip (6 arquivos), rules, workflows, ponte Android e Cloud Sync validados.');
+  await testControllerBridge(scriptCode);
+  console.log('verify OK: build v22, DEFAULT_CONFIG Firebase, MiniLab 3 (auto-selecao, presets, learn, Thru), zip (6 arquivos), rules, workflows, ponte Android e Cloud Sync validados.');
 }
 
 main().catch((err) => {

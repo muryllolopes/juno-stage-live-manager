@@ -90,7 +90,14 @@ async function init(config) {
 }
 
 window.JunoFirebaseBridge = {
-  DEFAULT_CONFIG: null,
+  DEFAULT_CONFIG: {
+    apiKey: 'AIzaSyBL9-o-cz_nhRFTPHrNjlD8cC2cWItXlIs',
+    authDomain: 'juno-stage-live.firebaseapp.com',
+    projectId: 'juno-stage-live',
+    storageBucket: 'juno-stage-live.firebasestorage.app',
+    messagingSenderId: '559476416530',
+    appId: '1:559476416530:web:51a6c7b5b1ce050723f8cb',
+  },
   init,
   isReady() {
     return !!(activeApp && activeAuth && activeDb);

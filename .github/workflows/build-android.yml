@@ -51,11 +51,11 @@ jobs:
       - name: Prepare APK artifact
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/juno-stage-live-v21.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/juno-stage-live-v22.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: juno-stage-live-apk
-          path: dist/juno-stage-live-v21.apk
+          path: dist/juno-stage-live-v22.apk
           if-no-files-found: error
